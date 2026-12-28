@@ -57,4 +57,39 @@ describe('parseFund', () => {
   test('estimates bitcoin held from fair value and price', () => {
     expect(q3(facts({ Fair: [{ end: Q3, val: 1000 }] }), () => 50)).toMatchObject({ btcHeld: 20, btcBasis: 'estimated' });
   });
+  test('finds the fourth quarter from the full year', () => {
+    const quarter = (start: string, end: string, val: number) => ({ start, end, val });
+    const f = facts({ In: [
+      quarter('2026-01-01', '2026-03-31', 10), quarter('2026-04-01', Q2, 20), quarter(S3, Q3, 30),
+      { start: '2026-01-01', end: '2026-12-31', val: 100, accn: 'annual' }] });
+    expect(parseFund(f, cfg, () => null).find((r) => r.quarter === '2026Q4')).toMatchObject({ inflowUsd: 40, filing: 'annual' });
+  });
+  test('does not guess the fourth quarter when another quarter is missing', () => {
+    const f = facts({ In: [{ start: '2026-01-01', end: '2026-03-31', val: 10 }, { start: '2026-01-01', end: '2026-12-31', val: 100 }] });
+    expect(parseFund(f, cfg, () => null).some((r) => r.quarter === '2026Q4' && r.inflowUsd !== null)).toBe(false);
+  });
+  test('a filing that repeats a period gives the total, not a component or a flipped sign', () => {
+    const f = facts({ In: [{ start: S3, end: Q3, val: 50 }, { start: S3, end: Q3, val: 2 }], Out: [{ start: S3, end: Q3, val: 20 }, { start: S3, end: Q3, val: -20 }] });
+    expect(q3(f)).toMatchObject({ inflowUsd: 50, outflowUsd: 20 });
+  });
+  test('flipped signs do not corrupt running totals', () => {
+    const f = facts({ Out: [{ start: '2026-01-01', end: Q2, val: -30 }, { start: '2026-01-01', end: Q3, val: 45 }] });
+    expect(q3(f)).toMatchObject({ outflowUsd: 15 });
+  });
+  test('coins moved between funds are neither inflow nor outflow', () => {
+    const f = facts({ In: [{ start: S3, end: Q3, val: 50 }], Out: [{ start: S3, end: Q3, val: 20 }], Income: [{ start: S3, end: Q3, val: 10 }], Assets: [{ end: Q2, val: 100 }, { end: Q3, val: 80 }] });
+    const row = parseFund(f, { ...cfg, transfersUsd: { '2026Q3': -60 } }, () => null).find((r) => r.quarter === '2026Q3');
+    expect(row).toMatchObject({ inflowUsd: 50, outflowUsd: 20, flowBasis: 'reported' });
+  });
+  test('ignores quarters before the fund opened', () => {
+    const f = facts({ In: [{ start: '2026-04-01', end: Q2, val: 100 }, { start: S3, end: Q3, val: 50 }] });
+    expect(parseFund(f, { ...cfg, openedEmpty: '2026Q3' }, () => null).map((r) => r.quarter)).toEqual(['2026Q3']);
+  });
+  test('returns to the original filing when a later one repeats only a component', () => {
+    const f = facts({
+      In: [{ start: S3, end: Q3, val: 50, filed: '2026-11-05', accn: 'old' }, { start: S3, end: Q3, val: 3, filed: '2027-11-05', accn: 'new' }],
+      Out: [{ start: S3, end: Q3, val: 20, filed: '2026-11-05', accn: 'old' }, { start: S3, end: Q3, val: 0, filed: '2027-11-05', accn: 'new' }],
+      Income: [{ start: S3, end: Q3, val: 10 }], Assets: assets });
+    expect(q3(f)).toMatchObject({ inflowUsd: 50, outflowUsd: 20, flowBasis: 'reported', filing: 'old' });
+  });
 });

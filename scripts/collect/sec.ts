@@ -4,8 +4,10 @@ export type FundConfig = {
   ticker: string; cik: number;
   inTags: string[]; outTags: string[]; netTags: string[]; incomeTags: string[];
   assetsTags: string[]; btcTags: string[]; fairValueTags: string[];
-  /** Quarter the fund opened, when nothing was held before it. */
+  /** Quarter the fund opened with nothing held before it; earlier filings are ignored. */
   openedEmpty?: string;
+  /** Assets moved in (+) or out (−) without a purchase or redemption, such as a spin-off. */
+  transfersUsd?: Record<string, number>;
 };
 type Fact = { start?: string; end: string; val: number; accn: string; filed: string };
 type Facts = { facts: Record<string, Record<string, { units: Record<string, Fact[]> }>> };
@@ -31,24 +33,29 @@ export function ytdToQuarters(totals: (number | null)[]): (number | null)[] {
   });
 }
 
-/** One row per period: the figure filed last wins. */
-function latest(rows: Fact[]): Fact[] {
+/**
+ * One row per period: the figure filed last wins. Within one filing the largest wins,
+ * because the others are components of it or the same figure with its sign flipped.
+ */
+const size = (r: Fact) => Math.abs(r.val) + (r.val > 0 ? 0.5 : 0);
+function onePerPeriod(rows: Fact[], newest = true): Fact[] {
   const byPeriod = new Map<string, Fact>();
   for (const r of rows) {
     const key = `${r.start ?? ''}|${r.end}`, old = byPeriod.get(key);
-    if (!old || r.filed >= old.filed) byPeriod.set(key, r);
+    if (!old || (newest ? r.filed > old.filed : r.filed < old.filed) || (r.filed === old.filed && size(r) > size(old))) byPeriod.set(key, r);
   }
   return [...byPeriod.values()];
 }
 
-function rowsFor(facts: Facts, tag: string, unit: (u: string) => boolean): Fact[] {
+function rowsFor(facts: Facts, tag: string, unit: (u: string) => boolean, newest = true): Fact[] {
   const units = Object.values(facts.facts).flatMap((ns) => (ns[tag] ? Object.entries(ns[tag].units) : []));
-  return latest(units.filter(([u]) => unit(u)).flatMap(([, rows]) => rows));
+  return onePerPeriod(units.filter(([u]) => unit(u)).flatMap(([, rows]) => rows), newest);
 }
 const usd = (u: string) => u === 'USD';
 
-function flowByQuarter(facts: Facts, tag: string): Map<string, Found> {
-  const rows = rowsFor(facts, tag, usd).filter((r) => r.start && quarterOf(r.end));
+function flowByQuarter(facts: Facts, tag: string, signed: boolean, newest = true): Map<string, Found> {
+  const rows = rowsFor(facts, tag, usd, newest).filter((r) => r.start && quarterOf(r.end))
+    .map((r) => (signed ? r : { ...r, val: Math.abs(r.val) }));
   const out = new Map<string, Found>();
   // Running totals first, so a figure filed for the quarter itself replaces them.
   for (const [start, group] of Map.groupBy(rows, (r) => r.start!)) {
@@ -63,6 +70,14 @@ function flowByQuarter(facts: Facts, tag: string): Map<string, Found> {
   }
   const direct = rows.filter((r) => days(r.start!, r.end) <= 95).sort((a, b) => b.start!.localeCompare(a.start!));
   for (const r of direct) out.set(quarterOf(r.end)!, { value: r.val, accn: r.accn });
+  // Annual reports give only the year, so its last quarter is what the other three leave.
+  for (const r of rows.filter((x) => days(x.start!, x.end) > 340 && days(x.start!, x.end) < 380)) {
+    const q = quarterOf(r.end)!, q3 = previousQuarter(q), q2 = previousQuarter(q3), q1 = previousQuarter(q2);
+    const rest = [q1, q2, q3].map((k) => out.get(k)?.value);
+    if (!out.has(q) && rest.every((v) => v !== undefined)) {
+      out.set(q, { value: r.val - rest.reduce((a, v) => a! + v!, 0)!, accn: r.accn });
+    }
+  }
   return out;
 }
 
@@ -75,34 +90,41 @@ const firstOf = (maps: Map<string, Found>[], q: string) => maps.find((m) => m.ha
 
 export function parseFund(raw: unknown, cfg: FundConfig, priceOn: (date: string) => number | null): FundQuarter[] {
   const facts = raw as Facts;
-  const flows = (tags: string[]) => tags.map((t) => flowByQuarter(facts, t));
-  const instants = (tags: string[], unit = usd) => tags.map((t) => instantByQuarter(facts, t, unit));
-  const ins = flows(cfg.inTags), outs = flows(cfg.outTags), nets = flows(cfg.netTags), incomes = flows(cfg.incomeTags);
+  const flows = (tags: string[], signed = false, newest = true) => tags.map((t) => flowByQuarter(facts, t, signed, newest));
+  const instants = (tags: string[], unit: (u: string) => boolean = usd) => tags.map((t) => instantByQuarter(facts, t, unit));
+  const ins = flows(cfg.inTags), outs = flows(cfg.outTags), nets = flows(cfg.netTags, true), incomes = flows(cfg.incomeTags, true);
+  const firstIns = flows(cfg.inTags, false, false), firstOuts = flows(cfg.outTags, false, false);
   const assets = instants(cfg.assetsTags), btcs = instants(cfg.btcTags, (u) => !usd(u)), fairs = instants(cfg.fairValueTags);
 
   const quarters = [...new Set([...ins, ...outs, ...nets, ...assets, ...btcs, ...fairs].flatMap((m) => [...m.keys()]))]
-    .filter((q) => q >= FIRST_QUARTER).sort();
+    .filter((q) => q >= (cfg.openedEmpty ?? FIRST_QUARTER) && q >= FIRST_QUARTER).sort();
 
   return quarters.map((quarter): FundQuarter => {
-    const reportedIn = firstOf(ins, quarter), reportedOut = firstOf(outs, quarter);
+    let reportedIn = firstOf(ins, quarter), reportedOut = firstOf(outs, quarter);
     const closing = firstOf(assets, quarter), income = firstOf(incomes, quarter);
     const opening = quarter === cfg.openedEmpty ? { value: 0 } : firstOf(assets, previousQuarter(quarter));
     const btc = firstOf(btcs, quarter), fair = firstOf(fairs, quarter), price = priceOn(quarterEnd(quarter));
 
-    const balanceNet = closing && opening && income ? closing.value - opening.value - income.value : null;
-    const net = firstOf(nets, quarter)?.value ?? balanceNet;
-    // Some filers report redemptions as a negative number.
-    let inflow = reportedIn ? Math.abs(reportedIn.value) : null;
-    let outflow = reportedOut ? Math.abs(reportedOut.value) : null;
+    const moved = cfg.transfersUsd?.[quarter] ?? 0;
+    const balanceNet = closing && opening && income ? closing.value - opening.value - income.value - moved : null;
+    const filedNet = firstOf(nets, quarter);
+    const net = filedNet ? filedNet.value - moved : balanceNet;
+    const slack = TOLERANCE * Math.abs(closing?.value ?? 0);
+    const offBalance = (a: number, b: number) => [balanceNet, net].some((n) => n !== null && Math.abs(a - b - n) > slack);
+    if (reportedIn && reportedOut && offBalance(reportedIn.value, reportedOut.value)) {
+      // A later filing sometimes repeats only one component of an old quarter.
+      const [a, b] = [firstOf(firstIns, quarter), firstOf(firstOuts, quarter)];
+      if (a && b && !offBalance(a.value, b.value)) [reportedIn, reportedOut] = [a, b];
+    }
+    let inflow = reportedIn?.value ?? null;
+    let outflow = reportedOut?.value ?? null;
     let flowBasis: FundQuarter['flowBasis'] = inflow === null && outflow === null ? null : 'reported';
     if (net !== null && (inflow === null) !== (outflow === null)) {
       if (outflow === null) outflow = inflow! - net;
       else inflow = net + outflow;
       flowBasis = 'calculated';
     }
-    const slack = TOLERANCE * Math.abs(closing?.value ?? 0);
-    const misses = balanceNet !== null && inflow !== null && outflow !== null
-      && Math.abs(inflow - outflow - balanceNet) > slack;
+    const misses = inflow !== null && outflow !== null && offBalance(inflow, outflow);
     const negative = Math.min(inflow ?? 0, outflow ?? 0) < -slack;
     if (misses || negative) { inflow = outflow = flowBasis = null; }
 

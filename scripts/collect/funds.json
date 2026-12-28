@@ -100,7 +100,10 @@
     "fairValueTags": [
       "CryptoAssetFairValue",
       "InvestmentOwnedAtFairValue"
-    ]
+    ],
+    "transfersUsd": {
+      "2024Q3": -1756900000
+    }
   },
   {
     "ticker": "BTC",
@@ -133,7 +136,11 @@
     "fairValueTags": [
       "CryptoAssetFairValue",
       "InvestmentOwnedAtFairValue"
-    ]
+    ],
+    "openedEmpty": "2024Q3",
+    "transfersUsd": {
+      "2024Q3": 1756900000
+    }
   },
   {
     "ticker": "ARKB",
