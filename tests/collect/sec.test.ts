@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'vitest';
+import { describeGaps } from '@/scripts/collect/funds';
 import { parseFund, ytdToQuarters, type FundConfig } from '@/scripts/collect/sec';
 
 type Fact = { start?: string; end: string; val: number; accn?: string; filed?: string };
@@ -92,4 +93,10 @@ describe('parseFund', () => {
       Income: [{ start: S3, end: Q3, val: 10 }], Assets: assets });
     expect(q3(f)).toMatchObject({ inflowUsd: 50, outflowUsd: 20, flowBasis: 'reported', filing: 'old' });
   });
+});
+
+test('missing flow figures are named once per fund and quarter', () => {
+  const gap = (ticker: string, quarter: string, missing: 'inflow' | 'outflow') => ({ ticker, quarter, missing });
+  expect(describeGaps([gap('BTCO', '2026Q3', 'inflow'), gap('BTCO', '2026Q3', 'outflow')])).toBe('blocked: BTCO 2026Q3');
+  expect(describeGaps([])).toBeUndefined();
 });

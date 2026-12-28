@@ -1,0 +1,51 @@
+name: refresh
+on:
+  schedule:
+    - cron: '20 6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+concurrency: refresh
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm collect
+      - run: pnpm test
+      - run: pnpm build
+      - name: Commit changed data
+        run: |
+          git add data
+          if git diff --cached --quiet; then echo 'No new data'; exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "data: refresh $(date -u +%F)"
+          git push
+      # A blocked figure keeps one issue for good, so closing it means "reviewed".
+      # A failed source only checks open issues, so a later outage is reported again.
+      - name: Open issues for figures that need a person
+        if: always() && hashFiles('collect-report.json') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          jq -r 'to_entries[] | select(.value.reason) | [.key, .value.status, .value.reason] | @tsv' collect-report.json |
+          while IFS=$'\t' read -r source status reason; do
+            if [ "$status" = failed ]; then title="$source: source failed"; state=open
+            else title="$source: ${reason:0:180}"; state=all; fi
+            found=$(gh issue list --repo "$GITHUB_REPOSITORY" --state "$state" --limit 500 --json title |
+              jq --arg t "$title" '[.[] | select(.title == $t)] | length')
+            if [ "$found" = 0 ]; then
+              printf 'The last good figure stays on the site.\n\n```\n%s\n```\n\nRun: %s/%s/actions/runs/%s\n' \
+                "$reason" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" |
+                gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body-file -
+            fi
+          done
