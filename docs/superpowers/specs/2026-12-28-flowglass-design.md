@@ -94,10 +94,20 @@ Formulas, sources, licences, update times, known gaps and a "not financial advic
 ## Definitions
 
 - **Real return:** (end value with interest ÷ start value) ÷ (end CPI ÷ start CPI), per year. CPI is US CPI-U, not seasonally adjusted. The end date is the last month with CPI published.
-- **Risk:** standard deviation of monthly dollar returns × √12. Monthly for every money because the gold source is monthly.
-- **Worst fall:** largest drop from an earlier peak, in dollars before inflation, on month-end values. It will differ from daily figures; a first daily check gave Bitcoin −53% over three years to 30 Nov 2026.
+- **Monthly-average basis:** charts that compare moneys use the average price of each month for every money, matching the monthly gold and CPI series. Mixing averages with month-end prices would make gold look calmer than it is.
+- **Risk:** standard deviation of monthly dollar returns × √12, on that basis. Averaging lowers the figure for every money, and the chart says so.
+- **Worst fall:** largest drop from an earlier peak, in dollars before inflation, on that basis. It will be shallower than daily figures; a first daily check gave Bitcoin −53% over three years to 30 Nov 2026.
 - **T-bill return:** the 3-month rate accrued daily. An approximation, labelled as such.
 - **ETF net change:** change in BTC held between quarter ends. Fees paid in BTC make it slightly lower than true net flow.
+
+## Coverage rules (builder's calls)
+
+- **Launch order:** Yield & risk, Is it used and Against other money can ship first. The two holder pages and the yield-against-ETF chart follow once the ETF total passes the next rule.
+- **ETF total:** published when the funds included hold at least 90% of the fund Bitcoin we can identify. It always shows "x of 12 funds", and estimates are marked. A fund joining the data never counts as buying.
+- **Public companies:** a reviewed list of SEC filers holding at least 1,000 BTC. The chart is titled "US-filing companies"; non-US holders are named in the note as missing.
+- **Buying:** only changes in holdings already tracked. Coins that arrive through a listing, merger, contribution or fund conversion are shown as "transferred in" and left out of the absorption ratio. Coins that miners keep are listed separately.
+- **Quarters:** calendar quarters. A quarter appears once filers holding 90% of the previous quarter's coins have reported. Before that the latest complete quarter is shown, with its date. Holdings are never carried forward as zero change.
+- **Review:** a blocked figure opens a GitHub issue for the repo owner. The last good value stays up with its true date.
 
 ## Data
 
@@ -156,6 +166,10 @@ Unit tests for every formula using small hand-worked cases; parser tests on save
 ## Decided by the owner
 
 Bitcoin only; treated as money; yield and risk compared with other moneys; charts over text; own data collection; Next.js, Vercel and a public repo under `ojies`; the name Flowglass; quarterly SEC data at launch.
+
+## Open for the owner
+
+Whether the site stays non-commercial for good. The design assumes yes. If not, Coin Metrics must be replaced before launch, because it feeds every data page.
 
 ## Left to the builder
 
