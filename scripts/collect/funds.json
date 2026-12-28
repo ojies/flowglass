@@ -1,0 +1,403 @@
+[
+  {
+    "ticker": "IBIT",
+    "cik": 1980994,
+    "inTags": [
+      "TemporaryEquityStockIssuedDuringPeriodValueNewIssues",
+      "StockIssuedDuringPeriodValueNewIssues"
+    ],
+    "outTags": [
+      "StockRedeemedOrCalledDuringPeriodValue",
+      "StockRepurchasedDuringPeriodValue",
+      "StockRepurchasedAndRetiredDuringPeriodValue",
+      "PartnersCapitalAccountRedemptions"
+    ],
+    "netTags": [
+      "TemporaryEquityIssuePeriodIncreaseOrDecrease"
+    ],
+    "incomeTags": [
+      "NetIncomeLoss",
+      "ProfitLoss"
+    ],
+    "assetsTags": [
+      "AssetsNet",
+      "FairValueNetAssetLiability",
+      "StockholdersEquity"
+    ],
+    "btcTags": [
+      "CryptoAssetNumberOfUnits",
+      "InvestmentOwnedBalanceContracts",
+      "InvestmentOwnedBalanceShares"
+    ],
+    "fairValueTags": [
+      "CryptoAssetFairValue",
+      "InvestmentOwnedAtFairValue"
+    ],
+    "openedEmpty": "2024Q1"
+  },
+  {
+    "ticker": "FBTC",
+    "cik": 1852317,
+    "inTags": [
+      "TemporaryEquityStockIssuedDuringPeriodValueNewIssues",
+      "StockIssuedDuringPeriodValueNewIssues"
+    ],
+    "outTags": [
+      "StockRedeemedOrCalledDuringPeriodValue",
+      "StockRepurchasedDuringPeriodValue",
+      "StockRepurchasedAndRetiredDuringPeriodValue",
+      "PartnersCapitalAccountRedemptions"
+    ],
+    "netTags": [],
+    "incomeTags": [
+      "NetIncomeLoss",
+      "ProfitLoss"
+    ],
+    "assetsTags": [
+      "StockholdersEquity"
+    ],
+    "btcTags": [
+      "CryptoAssetNumberOfUnits",
+      "InvestmentOwnedBalanceContracts",
+      "InvestmentOwnedBalanceShares"
+    ],
+    "fairValueTags": [
+      "CryptoAssetFairValue",
+      "InvestmentOwnedAtFairValue"
+    ],
+    "openedEmpty": "2024Q1"
+  },
+  {
+    "ticker": "GBTC",
+    "cik": 1588489,
+    "inTags": [
+      "TemporaryEquityStockIssuedDuringPeriodValueNewIssues",
+      "StockIssuedDuringPeriodValueNewIssues"
+    ],
+    "outTags": [
+      "StockRedeemedOrCalledDuringPeriodValue",
+      "StockRepurchasedDuringPeriodValue",
+      "StockRepurchasedAndRetiredDuringPeriodValue",
+      "PartnersCapitalAccountRedemptions"
+    ],
+    "netTags": [
+      "StockholdersEquityPeriodIncreaseDecrease"
+    ],
+    "incomeTags": [
+      "NetIncomeLoss",
+      "ProfitLoss"
+    ],
+    "assetsTags": [
+      "AssetsNet",
+      "FairValueNetAssetLiability",
+      "StockholdersEquity"
+    ],
+    "btcTags": [
+      "CryptoAssetNumberOfUnits",
+      "InvestmentOwnedBalanceContracts",
+      "InvestmentOwnedBalanceShares"
+    ],
+    "fairValueTags": [
+      "CryptoAssetFairValue",
+      "InvestmentOwnedAtFairValue"
+    ]
+  },
+  {
+    "ticker": "BTC",
+    "cik": 2015034,
+    "inTags": [
+      "TemporaryEquityStockIssuedDuringPeriodValueNewIssues",
+      "StockIssuedDuringPeriodValueNewIssues"
+    ],
+    "outTags": [
+      "StockRedeemedOrCalledDuringPeriodValue",
+      "StockRepurchasedDuringPeriodValue",
+      "StockRepurchasedAndRetiredDuringPeriodValue",
+      "PartnersCapitalAccountRedemptions"
+    ],
+    "netTags": [],
+    "incomeTags": [
+      "NetIncomeLoss",
+      "ProfitLoss"
+    ],
+    "assetsTags": [
+      "AssetsNet",
+      "FairValueNetAssetLiability",
+      "StockholdersEquity"
+    ],
+    "btcTags": [
+      "CryptoAssetNumberOfUnits",
+      "InvestmentOwnedBalanceContracts",
+      "InvestmentOwnedBalanceShares"
+    ],
+    "fairValueTags": [
+      "CryptoAssetFairValue",
+      "InvestmentOwnedAtFairValue"
+    ]
+  },
+  {
+    "ticker": "ARKB",
+    "cik": 1869699,
+    "inTags": [
+      "TemporaryEquityStockIssuedDuringPeriodValueNewIssues",
+      "StockIssuedDuringPeriodValueNewIssues"
+    ],
+    "outTags": [
+      "StockRedeemedOrCalledDuringPeriodValue",
+      "StockRepurchasedDuringPeriodValue",
+      "StockRepurchasedAndRetiredDuringPeriodValue",
+      "PartnersCapitalAccountRedemptions"
+    ],
+    "netTags": [],
+    "incomeTags": [
+      "NetIncomeLoss",
+      "ProfitLoss"
+    ],
+    "assetsTags": [
+      "AssetsNet",
+      "FairValueNetAssetLiability",
+      "StockholdersEquity"
+    ],
+    "btcTags": [
+      "CryptoAssetNumberOfUnits",
+      "InvestmentOwnedBalanceContracts",
+      "InvestmentOwnedBalanceShares"
+    ],
+    "fairValueTags": [
+      "CryptoAssetFairValue",
+      "InvestmentOwnedAtFairValue"
+    ],
+    "openedEmpty": "2024Q1"
+  },
+  {
+    "ticker": "BITB",
+    "cik": 1763415,
+    "inTags": [],
+    "outTags": [
+      "StockRedeemedOrCalledDuringPeriodValue",
+      "StockRepurchasedDuringPeriodValue",
+      "StockRepurchasedAndRetiredDuringPeriodValue",
+      "PartnersCapitalAccountRedemptions"
+    ],
+    "netTags": [],
+    "incomeTags": [
+      "NetIncomeLoss",
+      "ProfitLoss"
+    ],
+    "assetsTags": [
+      "AssetsNet",
+      "FairValueNetAssetLiability",
+      "StockholdersEquity"
+    ],
+    "btcTags": [
+      "CryptoAssetNumberOfUnits",
+      "InvestmentOwnedBalanceContracts",
+      "InvestmentOwnedBalanceShares"
+    ],
+    "fairValueTags": [
+      "CryptoAssetFairValue",
+      "InvestmentOwnedAtFairValue"
+    ],
+    "openedEmpty": "2024Q1"
+  },
+  {
+    "ticker": "HODL",
+    "cik": 1838028,
+    "inTags": [
+      "TemporaryEquityStockIssuedDuringPeriodValueNewIssues",
+      "StockIssuedDuringPeriodValueNewIssues"
+    ],
+    "outTags": [
+      "StockRedeemedOrCalledDuringPeriodValue",
+      "StockRepurchasedDuringPeriodValue",
+      "StockRepurchasedAndRetiredDuringPeriodValue",
+      "PartnersCapitalAccountRedemptions"
+    ],
+    "netTags": [],
+    "incomeTags": [
+      "NetIncomeLoss",
+      "ProfitLoss"
+    ],
+    "assetsTags": [
+      "AssetsNet",
+      "FairValueNetAssetLiability",
+      "StockholdersEquity"
+    ],
+    "btcTags": [
+      "CryptoAssetNumberOfUnits",
+      "InvestmentOwnedBalanceContracts",
+      "InvestmentOwnedBalanceShares"
+    ],
+    "fairValueTags": [
+      "CryptoAssetFairValue",
+      "InvestmentOwnedAtFairValue"
+    ],
+    "openedEmpty": "2024Q1"
+  },
+  {
+    "ticker": "BTCO",
+    "cik": 1855781,
+    "inTags": [
+      "ProceedsFromIssuanceOfCommonStock"
+    ],
+    "outTags": [
+      "PaymentsForRepurchaseOfCommonStock"
+    ],
+    "netTags": [],
+    "incomeTags": [
+      "NetIncomeLoss",
+      "ProfitLoss"
+    ],
+    "assetsTags": [
+      "AssetsNet",
+      "FairValueNetAssetLiability",
+      "StockholdersEquity"
+    ],
+    "btcTags": [
+      "CryptoAssetNumberOfUnits",
+      "InvestmentOwnedBalanceContracts",
+      "InvestmentOwnedBalanceShares"
+    ],
+    "fairValueTags": [
+      "CryptoAssetFairValue",
+      "InvestmentOwnedAtFairValue"
+    ],
+    "openedEmpty": "2024Q1"
+  },
+  {
+    "ticker": "EZBC",
+    "cik": 1992870,
+    "inTags": [
+      "TemporaryEquityStockIssuedDuringPeriodValueNewIssues",
+      "StockIssuedDuringPeriodValueNewIssues"
+    ],
+    "outTags": [
+      "StockRedeemedOrCalledDuringPeriodValue",
+      "StockRepurchasedDuringPeriodValue",
+      "StockRepurchasedAndRetiredDuringPeriodValue",
+      "PartnersCapitalAccountRedemptions"
+    ],
+    "netTags": [],
+    "incomeTags": [
+      "NetIncomeLoss",
+      "ProfitLoss"
+    ],
+    "assetsTags": [
+      "AssetsNet",
+      "FairValueNetAssetLiability",
+      "StockholdersEquity"
+    ],
+    "btcTags": [
+      "CryptoAssetNumberOfUnits",
+      "InvestmentOwnedBalanceContracts",
+      "InvestmentOwnedBalanceShares"
+    ],
+    "fairValueTags": [
+      "CryptoAssetFairValue",
+      "InvestmentOwnedAtFairValue"
+    ],
+    "openedEmpty": "2024Q1"
+  },
+  {
+    "ticker": "BRRR",
+    "cik": 1841175,
+    "inTags": [
+      "TemporaryEquityStockIssuedDuringPeriodValueNewIssues",
+      "StockIssuedDuringPeriodValueNewIssues"
+    ],
+    "outTags": [
+      "StockRedeemedOrCalledDuringPeriodValue",
+      "StockRepurchasedDuringPeriodValue",
+      "StockRepurchasedAndRetiredDuringPeriodValue",
+      "PartnersCapitalAccountRedemptions"
+    ],
+    "netTags": [],
+    "incomeTags": [
+      "NetIncomeLoss",
+      "ProfitLoss"
+    ],
+    "assetsTags": [
+      "AssetsNet",
+      "FairValueNetAssetLiability",
+      "StockholdersEquity"
+    ],
+    "btcTags": [
+      "CryptoAssetNumberOfUnits",
+      "InvestmentOwnedBalanceContracts",
+      "InvestmentOwnedBalanceShares"
+    ],
+    "fairValueTags": [
+      "CryptoAssetFairValue",
+      "InvestmentOwnedAtFairValue"
+    ],
+    "openedEmpty": "2024Q1"
+  },
+  {
+    "ticker": "BTCW",
+    "cik": 1850391,
+    "inTags": [
+      "ProceedsFromIssuanceOrSaleOfEquity",
+      "ProceedsFromIssuanceOfCommonStock"
+    ],
+    "outTags": [
+      "StockRedeemedOrCalledDuringPeriodValue",
+      "StockRepurchasedDuringPeriodValue",
+      "StockRepurchasedAndRetiredDuringPeriodValue",
+      "PartnersCapitalAccountRedemptions"
+    ],
+    "netTags": [],
+    "incomeTags": [
+      "NetIncomeLoss",
+      "ProfitLoss"
+    ],
+    "assetsTags": [
+      "AssetsNet",
+      "FairValueNetAssetLiability",
+      "StockholdersEquity"
+    ],
+    "btcTags": [
+      "CryptoAssetNumberOfUnits",
+      "InvestmentOwnedBalanceContracts",
+      "InvestmentOwnedBalanceShares"
+    ],
+    "fairValueTags": [
+      "CryptoAssetFairValue",
+      "InvestmentOwnedAtFairValue"
+    ],
+    "openedEmpty": "2024Q1"
+  },
+  {
+    "ticker": "MSBT",
+    "cik": 2103612,
+    "inTags": [
+      "TemporaryEquityStockIssuedDuringPeriodValueNewIssues",
+      "StockIssuedDuringPeriodValueNewIssues"
+    ],
+    "outTags": [
+      "StockRedeemedOrCalledDuringPeriodValue",
+      "StockRepurchasedDuringPeriodValue",
+      "StockRepurchasedAndRetiredDuringPeriodValue",
+      "PartnersCapitalAccountRedemptions"
+    ],
+    "netTags": [],
+    "incomeTags": [
+      "NetIncomeLoss",
+      "ProfitLoss"
+    ],
+    "assetsTags": [
+      "AssetsNet",
+      "FairValueNetAssetLiability",
+      "StockholdersEquity"
+    ],
+    "btcTags": [
+      "CryptoAssetNumberOfUnits",
+      "InvestmentOwnedBalanceContracts",
+      "InvestmentOwnedBalanceShares"
+    ],
+    "fairValueTags": [
+      "CryptoAssetFairValue",
+      "InvestmentOwnedAtFairValue"
+    ],
+    "openedEmpty": "2026Q2"
+  }
+]
