@@ -1,0 +1,12 @@
+[
+ {
+  "ticker": "BTCO",
+  "quarter": "2026Q3",
+  "missing": "inflow"
+ },
+ {
+  "ticker": "BTCO",
+  "quarter": "2026Q3",
+  "missing": "outflow"
+ }
+]

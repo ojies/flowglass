@@ -1,0 +1,972 @@
+[
+ {
+  "ticker": "MSTR",
+  "name": "Strategy",
+  "quarter": "2024Q4",
+  "arrivedBtc": 0,
+  "miner": false,
+  "btcHeld": 447470,
+  "btcBasis": "reported",
+  "filing": "0001050446-26-000020"
+ },
+ {
+  "ticker": "MSTR",
+  "name": "Strategy",
+  "quarter": "2025Q1",
+  "arrivedBtc": 0,
+  "miner": false,
+  "btcHeld": 528185,
+  "btcBasis": "reported",
+  "filing": "0000950170-25-063536"
+ },
+ {
+  "ticker": "MSTR",
+  "name": "Strategy",
+  "quarter": "2025Q2",
+  "arrivedBtc": 0,
+  "miner": false,
+  "btcHeld": 597325,
+  "btcBasis": "reported",
+  "filing": "0000950170-25-102209"
+ },
+ {
+  "ticker": "MSTR",
+  "name": "Strategy",
+  "quarter": "2025Q3",
+  "arrivedBtc": 0,
+  "miner": false,
+  "btcHeld": 640031,
+  "btcBasis": "reported",
+  "filing": "0001193125-25-262568"
+ },
+ {
+  "ticker": "MSTR",
+  "name": "Strategy",
+  "quarter": "2025Q4",
+  "arrivedBtc": 0,
+  "miner": false,
+  "btcHeld": 672500,
+  "btcBasis": "reported",
+  "filing": "0001050446-26-000060"
+ },
+ {
+  "ticker": "MSTR",
+  "name": "Strategy",
+  "quarter": "2026Q1",
+  "arrivedBtc": 0,
+  "miner": false,
+  "btcHeld": 762099,
+  "btcBasis": "reported",
+  "filing": "0001050446-26-000031"
+ },
+ {
+  "ticker": "MSTR",
+  "name": "Strategy",
+  "quarter": "2026Q2",
+  "arrivedBtc": 0,
+  "miner": false,
+  "btcHeld": 846000,
+  "btcBasis": "reported",
+  "filing": "0001050446-26-000044"
+ },
+ {
+  "ticker": "MSTR",
+  "name": "Strategy",
+  "quarter": "2026Q3",
+  "arrivedBtc": 0,
+  "miner": false,
+  "btcHeld": 847666,
+  "btcBasis": "reported",
+  "filing": "0001050446-26-000060"
+ },
+ {
+  "ticker": "XXI",
+  "name": "Twenty One Capital",
+  "quarter": "2025Q3",
+  "arrivedBtc": 0,
+  "miner": false,
+  "btcHeld": 10500,
+  "btcBasis": "reported",
+  "filing": "0001213900-25-123918"
+ },
+ {
+  "ticker": "XXI",
+  "name": "Twenty One Capital",
+  "quarter": "2025Q4",
+  "arrivedBtc": 33015,
+  "miner": false,
+  "btcHeld": 43515,
+  "btcBasis": "reported",
+  "filing": "0001628280-26-073570"
+ },
+ {
+  "ticker": "XXI",
+  "name": "Twenty One Capital",
+  "quarter": "2026Q1",
+  "arrivedBtc": 0,
+  "miner": false,
+  "btcHeld": 43269.72890013171,
+  "btcBasis": "estimated",
+  "filing": "0001213900-26-055938"
+ },
+ {
+  "ticker": "XXI",
+  "name": "Twenty One Capital",
+  "quarter": "2026Q2",
+  "arrivedBtc": 0,
+  "miner": false,
+  "btcHeld": 43573.84244699783,
+  "btcBasis": "estimated",
+  "filing": "0001213900-26-087471"
+ },
+ {
+  "ticker": "XXI",
+  "name": "Twenty One Capital",
+  "quarter": "2026Q3",
+  "arrivedBtc": 0,
+  "miner": false,
+  "btcHeld": 43514,
+  "btcBasis": "reported",
+  "filing": "0001628280-26-073570"
+ },
+ {
+  "ticker": "MARA",
+  "name": "MARA Holdings",
+  "quarter": "2024Q2",
+  "arrivedBtc": 0,
+  "miner": true,
+  "btcHeld": 18732.800546423285,
+  "btcBasis": "estimated",
+  "filing": "0001628280-24-034196"
+ },
+ {
+  "ticker": "MARA",
+  "name": "MARA Holdings",
+  "quarter": "2024Q3",
+  "arrivedBtc": 0,
+  "miner": true,
+  "btcHeld": 27034.774734722214,
+  "btcBasis": "estimated",
+  "filing": "0001628280-24-047148"
+ },
+ {
+  "ticker": "MARA",
+  "name": "MARA Holdings",
+  "quarter": "2024Q4",
+  "arrivedBtc": 0,
+  "miner": true,
+  "btcHeld": 44938.044933687226,
+  "btcBasis": "estimated",
+  "filing": "0001507605-26-000007"
+ },
+ {
+  "ticker": "MARA",
+  "name": "MARA Holdings",
+  "quarter": "2025Q1",
+  "arrivedBtc": 0,
+  "miner": true,
+  "btcHeld": 47610.92628993897,
+  "btcBasis": "estimated",
+  "filing": "0001507605-25-000009"
+ },
+ {
+  "ticker": "MARA",
+  "name": "MARA Holdings",
+  "quarter": "2025Q2",
+  "arrivedBtc": 0,
+  "miner": true,
+  "btcHeld": 49981.73588283023,
+  "btcBasis": "estimated",
+  "filing": "0001507605-25-000018"
+ },
+ {
+  "ticker": "MARA",
+  "name": "MARA Holdings",
+  "quarter": "2025Q3",
+  "arrivedBtc": 0,
+  "miner": true,
+  "btcHeld": 52927.06641109614,
+  "btcBasis": "estimated",
+  "filing": "0001507605-25-000028"
+ },
+ {
+  "ticker": "MARA",
+  "name": "MARA Holdings",
+  "quarter": "2025Q4",
+  "arrivedBtc": 0,
+  "miner": true,
+  "btcHeld": 53837.45080835034,
+  "btcBasis": "estimated",
+  "filing": "0001507605-26-000028"
+ },
+ {
+  "ticker": "MARA",
+  "name": "MARA Holdings",
+  "quarter": "2026Q1",
+  "arrivedBtc": 0,
+  "miner": true,
+  "btcHeld": 35341.91400365085,
+  "btcBasis": "estimated",
+  "filing": "0001507605-26-000016"
+ },
+ {
+  "ticker": "MARA",
+  "name": "MARA Holdings",
+  "quarter": "2026Q2",
+  "arrivedBtc": 0,
+  "miner": true,
+  "btcHeld": 35628.7281497848,
+  "btcBasis": "estimated",
+  "filing": "0001507605-26-000022"
+ },
+ {
+  "ticker": "MARA",
+  "name": "MARA Holdings",
+  "quarter": "2026Q3",
+  "arrivedBtc": 0,
+  "miner": true,
+  "btcHeld": 34024.839613522985,
+  "btcBasis": "estimated",
+  "filing": "0001507605-26-000028"
+ },
+ {
+  "ticker": "ASST",
+  "name": "Strive",
+  "quarter": "2025Q3",
+  "arrivedBtc": 0,
+  "miner": false,
+  "btcHeld": 5904.209091538883,
+  "btcBasis": "estimated",
+  "filing": "0001628280-25-052343"
+ },
+ {
+  "ticker": "ASST",
+  "name": "Strive",
+  "quarter": "2025Q4",
+  "arrivedBtc": 0,
+  "miner": false,
+  "btcHeld": 7638.357893391329,
+  "btcBasis": "estimated",
+  "filing": "0001628280-26-071332"
+ },
+ {
+  "ticker": "ASST",
+  "name": "Strive",
+  "quarter": "2026Q1",
+  "arrivedBtc": 5048,
+  "miner": false,
+  "btcHeld": 13624.537094617936,
+  "btcBasis": "estimated",
+  "filing": "0001628280-26-034805"
+ },
+ {
+  "ticker": "ASST",
+  "name": "Strive",
+  "quarter": "2026Q2",
+  "arrivedBtc": 0,
+  "miner": false,
+  "btcHeld": 19899.82913830559,
+  "btcBasis": "estimated",
+  "filing": "0001628280-26-054985"
+ },
+ {
+  "ticker": "ASST",
+  "name": "Strive",
+  "quarter": "2026Q3",
+  "arrivedBtc": 0,
+  "miner": false,
+  "btcHeld": 27999.534938418194,
+  "btcBasis": "estimated",
+  "filing": "0001628280-26-071332"
+ },
+ {
+  "ticker": "SMLR",
+  "name": "Semler Scientific",
+  "quarter": "2024Q2",
+  "arrivedBtc": 0,
+  "miner": false,
+  "btcHeld": 877,
+  "btcBasis": "reported",
+  "filing": "0001554859-25-000044"
+ },
+ {
+  "ticker": "SMLR",
+  "name": "Semler Scientific",
+  "quarter": "2024Q3",
+  "arrivedBtc": 0,
+  "miner": false,
+  "btcHeld": 1018,
+  "btcBasis": "reported",
+  "filing": "0001554859-25-000061"
+ },
+ {
+  "ticker": "SMLR",
+  "name": "Semler Scientific",
+  "quarter": "2024Q4",
+  "arrivedBtc": 0,
+  "miner": false,
+  "btcHeld": 2298,
+  "btcBasis": "reported",
+  "filing": "0001554859-25-000011"
+ },
+ {
+  "ticker": "SMLR",
+  "name": "Semler Scientific",
+  "quarter": "2025Q1",
+  "arrivedBtc": 0,
+  "miner": false,
+  "btcHeld": 3192,
+  "btcBasis": "reported",
+  "filing": "0001554859-25-000020"
+ },
+ {
+  "ticker": "SMLR",
+  "name": "Semler Scientific",
+  "quarter": "2025Q2",
+  "arrivedBtc": 0,
+  "miner": false,
+  "btcHeld": 4636,
+  "btcBasis": "reported",
+  "filing": "0001554859-25-000044"
+ },
+ {
+  "ticker": "SMLR",
+  "name": "Semler Scientific",
+  "quarter": "2025Q3",
+  "arrivedBtc": 0,
+  "miner": false,
+  "btcHeld": 5048,
+  "btcBasis": "reported",
+  "filing": "0001554859-25-000061"
+ },
+ {
+  "ticker": "HUT",
+  "name": "Hut 8",
+  "quarter": "2024Q1",
+  "arrivedBtc": 0,
+  "miner": true,
+  "btcHeld": 9110.181308702136,
+  "btcBasis": "estimated",
+  "filing": "0001104659-25-105874"
+ },
+ {
+  "ticker": "HUT",
+  "name": "Hut 8",
+  "quarter": "2024Q2",
+  "arrivedBtc": 0,
+  "miner": true,
+  "btcHeld": 9089.773556334836,
+  "btcBasis": "estimated",
+  "filing": "0001104659-25-105874"
+ },
+ {
+  "ticker": "HUT",
+  "name": "Hut 8",
+  "quarter": "2024Q3",
+  "arrivedBtc": 0,
+  "miner": true,
+  "btcHeld": 9106,
+  "btcBasis": "reported",
+  "filing": "0001558370-24-015423"
+ },
+ {
+  "ticker": "HUT",
+  "name": "Hut 8",
+  "quarter": "2024Q4",
+  "arrivedBtc": 0,
+  "miner": true,
+  "btcHeld": 10171,
+  "btcBasis": "reported",
+  "filing": "0001104659-25-105874"
+ },
+ {
+  "ticker": "HUT",
+  "name": "Hut 8",
+  "quarter": "2025Q1",
+  "arrivedBtc": 0,
+  "miner": true,
+  "btcHeld": 10264,
+  "btcBasis": "reported",
+  "filing": "0001558370-25-006845"
+ },
+ {
+  "ticker": "HUT",
+  "name": "Hut 8",
+  "quarter": "2025Q2",
+  "arrivedBtc": 0,
+  "miner": true,
+  "btcHeld": 10667,
+  "btcBasis": "reported",
+  "filing": "0001558370-25-010631"
+ },
+ {
+  "ticker": "HUT",
+  "name": "Hut 8",
+  "quarter": "2025Q3",
+  "arrivedBtc": 0,
+  "miner": true,
+  "btcHeld": 13696,
+  "btcBasis": "reported",
+  "filing": "0001104659-25-105874"
+ },
+ {
+  "ticker": "HUT",
+  "name": "Hut 8",
+  "quarter": "2025Q4",
+  "arrivedBtc": 0,
+  "miner": true,
+  "btcHeld": 15679,
+  "btcBasis": "reported",
+  "filing": "0001104659-26-090025"
+ },
+ {
+  "ticker": "HUT",
+  "name": "Hut 8",
+  "quarter": "2026Q1",
+  "arrivedBtc": 0,
+  "miner": true,
+  "btcHeld": 16331,
+  "btcBasis": "reported",
+  "filing": "0001104659-26-055891"
+ },
+ {
+  "ticker": "HUT",
+  "name": "Hut 8",
+  "quarter": "2026Q2",
+  "arrivedBtc": 0,
+  "miner": true,
+  "btcHeld": 17316,
+  "btcBasis": "reported",
+  "filing": "0001104659-26-090025"
+ },
+ {
+  "ticker": "HUT",
+  "name": "Hut 8",
+  "quarter": "2026Q3",
+  "arrivedBtc": 0,
+  "miner": true,
+  "btcHeld": 16787,
+  "btcBasis": "reported",
+  "filing": "0001193125-26-446146"
+ },
+ {
+  "ticker": "TSLA",
+  "name": "Tesla",
+  "quarter": "2024Q4",
+  "arrivedBtc": 0,
+  "miner": false,
+  "btcHeld": 11521.609175059059,
+  "btcBasis": "estimated",
+  "filing": "0001628280-26-003952"
+ },
+ {
+  "ticker": "TSLA",
+  "name": "Tesla",
+  "quarter": "2025Q1",
+  "arrivedBtc": 0,
+  "miner": false,
+  "btcHeld": 11532.661677549986,
+  "btcBasis": "estimated",
+  "filing": "0001628280-25-018911"
+ },
+ {
+  "ticker": "TSLA",
+  "name": "Tesla",
+  "quarter": "2025Q2",
+  "arrivedBtc": 0,
+  "miner": false,
+  "btcHeld": 11525.56470049195,
+  "btcBasis": "estimated",
+  "filing": "0001628280-25-035806"
+ },
+ {
+  "ticker": "TSLA",
+  "name": "Tesla",
+  "quarter": "2025Q3",
+  "arrivedBtc": 0,
+  "miner": false,
+  "btcHeld": 11537.947632715717,
+  "btcBasis": "estimated",
+  "filing": "0001628280-25-045968"
+ },
+ {
+  "ticker": "TSLA",
+  "name": "Tesla",
+  "quarter": "2025Q4",
+  "arrivedBtc": 0,
+  "miner": false,
+  "btcHeld": 11517.765153703232,
+  "btcBasis": "estimated",
+  "filing": "0001628280-26-066775"
+ },
+ {
+  "ticker": "TSLA",
+  "name": "Tesla",
+  "quarter": "2026Q1",
+  "arrivedBtc": 0,
+  "miner": false,
+  "btcHeld": 11522.41472566021,
+  "btcBasis": "estimated",
+  "filing": "0001628280-26-026673"
+ },
+ {
+  "ticker": "TSLA",
+  "name": "Tesla",
+  "quarter": "2026Q2",
+  "arrivedBtc": 0,
+  "miner": false,
+  "btcHeld": 11516.43113378306,
+  "btcBasis": "estimated",
+  "filing": "0001628280-26-049270"
+ },
+ {
+  "ticker": "TSLA",
+  "name": "Tesla",
+  "quarter": "2026Q3",
+  "arrivedBtc": 0,
+  "miner": false,
+  "btcHeld": 11509.975510880433,
+  "btcBasis": "estimated",
+  "filing": "0001628280-26-066775"
+ },
+ {
+  "ticker": "CLSK",
+  "name": "CleanSpark",
+  "quarter": "2024Q2",
+  "arrivedBtc": 0,
+  "miner": true,
+  "btcHeld": 6580.8065172087245,
+  "btcBasis": "estimated",
+  "filing": "0000950170-24-094891"
+ },
+ {
+  "ticker": "CLSK",
+  "name": "CleanSpark",
+  "quarter": "2024Q3",
+  "arrivedBtc": 0,
+  "miner": true,
+  "btcHeld": 6823.596422196269,
+  "btcBasis": "estimated",
+  "filing": "0001193125-25-297510"
+ },
+ {
+  "ticker": "CLSK",
+  "name": "CleanSpark",
+  "quarter": "2024Q4",
+  "arrivedBtc": 0,
+  "miner": true,
+  "btcHeld": 9948.416963163449,
+  "btcBasis": "estimated",
+  "filing": "0000950170-25-015470"
+ },
+ {
+  "ticker": "CLSK",
+  "name": "CleanSpark",
+  "quarter": "2025Q1",
+  "arrivedBtc": 0,
+  "miner": true,
+  "btcHeld": 11879.914850143723,
+  "btcBasis": "estimated",
+  "filing": "0000950170-25-067219"
+ },
+ {
+  "ticker": "CLSK",
+  "name": "CleanSpark",
+  "quarter": "2025Q2",
+  "arrivedBtc": 0,
+  "miner": true,
+  "btcHeld": 10076.740556773268,
+  "btcBasis": "estimated",
+  "filing": "0000827876-25-000005"
+ },
+ {
+  "ticker": "CLSK",
+  "name": "CleanSpark",
+  "quarter": "2025Q3",
+  "arrivedBtc": 0,
+  "miner": true,
+  "btcHeld": 10436.29737346029,
+  "btcBasis": "estimated",
+  "filing": "0001193125-26-476040"
+ },
+ {
+  "ticker": "CLSK",
+  "name": "CleanSpark",
+  "quarter": "2025Q4",
+  "arrivedBtc": 0,
+  "miner": true,
+  "btcHeld": 11449.172748725376,
+  "btcBasis": "estimated",
+  "filing": "0001193125-26-039538"
+ },
+ {
+  "ticker": "CLSK",
+  "name": "CleanSpark",
+  "quarter": "2026Q1",
+  "arrivedBtc": 0,
+  "miner": true,
+  "btcHeld": 11921.462628010333,
+  "btcBasis": "estimated",
+  "filing": "0001193125-26-217036"
+ },
+ {
+  "ticker": "CLSK",
+  "name": "CleanSpark",
+  "quarter": "2026Q2",
+  "arrivedBtc": 0,
+  "miner": true,
+  "btcHeld": 12204.90525792775,
+  "btcBasis": "estimated",
+  "filing": "0001193125-26-338382"
+ },
+ {
+  "ticker": "CLSK",
+  "name": "CleanSpark",
+  "quarter": "2026Q3",
+  "arrivedBtc": 0,
+  "miner": true,
+  "btcHeld": 11716.42522755428,
+  "btcBasis": "estimated",
+  "filing": "0001193125-26-476040"
+ },
+ {
+  "ticker": "XYZ",
+  "name": "Block",
+  "quarter": "2024Q1",
+  "arrivedBtc": 0,
+  "miner": false,
+  "btcHeld": 8038,
+  "btcBasis": "reported",
+  "filing": "0001628280-25-050234"
+ },
+ {
+  "ticker": "XYZ",
+  "name": "Block",
+  "quarter": "2024Q2",
+  "arrivedBtc": 0,
+  "miner": false,
+  "btcHeld": 8211,
+  "btcBasis": "reported",
+  "filing": "0001628280-25-050234"
+ },
+ {
+  "ticker": "XYZ",
+  "name": "Block",
+  "quarter": "2024Q3",
+  "arrivedBtc": 0,
+  "miner": false,
+  "btcHeld": 8363,
+  "btcBasis": "reported",
+  "filing": "0001628280-25-050234"
+ },
+ {
+  "ticker": "XYZ",
+  "name": "Block",
+  "quarter": "2024Q4",
+  "arrivedBtc": 0,
+  "miner": false,
+  "btcHeld": 8485,
+  "btcBasis": "reported",
+  "filing": "0001628280-26-069524"
+ },
+ {
+  "ticker": "XYZ",
+  "name": "Block",
+  "quarter": "2025Q1",
+  "arrivedBtc": 0,
+  "miner": false,
+  "btcHeld": 8584,
+  "btcBasis": "reported",
+  "filing": "0001628280-26-069524"
+ },
+ {
+  "ticker": "XYZ",
+  "name": "Block",
+  "quarter": "2025Q2",
+  "arrivedBtc": 0,
+  "miner": false,
+  "btcHeld": 8692,
+  "btcBasis": "reported",
+  "filing": "0001628280-26-069524"
+ },
+ {
+  "ticker": "XYZ",
+  "name": "Block",
+  "quarter": "2025Q3",
+  "arrivedBtc": 0,
+  "miner": false,
+  "btcHeld": 8780,
+  "btcBasis": "reported",
+  "filing": "0001628280-26-069524"
+ },
+ {
+  "ticker": "XYZ",
+  "name": "Block",
+  "quarter": "2025Q4",
+  "arrivedBtc": 0,
+  "miner": false,
+  "btcHeld": 8883,
+  "btcBasis": "reported",
+  "filing": "0001628280-26-069524"
+ },
+ {
+  "ticker": "XYZ",
+  "name": "Block",
+  "quarter": "2026Q1",
+  "arrivedBtc": 0,
+  "miner": false,
+  "btcHeld": 9032,
+  "btcBasis": "reported",
+  "filing": "0001628280-26-069524"
+ },
+ {
+  "ticker": "XYZ",
+  "name": "Block",
+  "quarter": "2026Q2",
+  "arrivedBtc": 0,
+  "miner": false,
+  "btcHeld": 9117,
+  "btcBasis": "reported",
+  "filing": "0001628280-26-069524"
+ },
+ {
+  "ticker": "XYZ",
+  "name": "Block",
+  "quarter": "2026Q3",
+  "arrivedBtc": 0,
+  "miner": false,
+  "btcHeld": 9237,
+  "btcBasis": "reported",
+  "filing": "0001628280-26-069524"
+ },
+ {
+  "ticker": "NAKA",
+  "name": "Nakamoto",
+  "quarter": "2025Q2",
+  "arrivedBtc": 0,
+  "miner": false,
+  "btcHeld": 21.003274530953334,
+  "btcBasis": "estimated",
+  "filing": "0001641172-25-022128"
+ },
+ {
+  "ticker": "NAKA",
+  "name": "Nakamoto",
+  "quarter": "2025Q3",
+  "arrivedBtc": 0,
+  "miner": false,
+  "btcHeld": 5403.083447599423,
+  "btcBasis": "estimated",
+  "filing": "0001493152-25-024260"
+ },
+ {
+  "ticker": "NAKA",
+  "name": "Nakamoto",
+  "quarter": "2025Q4",
+  "arrivedBtc": 0,
+  "miner": false,
+  "btcHeld": 5342.391961918598,
+  "btcBasis": "estimated",
+  "filing": "0001493152-26-013601"
+ },
+ {
+  "ticker": "NAKA",
+  "name": "Nakamoto",
+  "quarter": "2026Q1",
+  "arrivedBtc": 0,
+  "miner": false,
+  "btcHeld": 4405,
+  "btcBasis": "reported",
+  "filing": "0001493152-26-022777"
+ },
+ {
+  "ticker": "NAKA",
+  "name": "Nakamoto",
+  "quarter": "2026Q2",
+  "arrivedBtc": 0,
+  "miner": false,
+  "btcHeld": 3805,
+  "btcBasis": "reported",
+  "filing": "0001493152-26-037603"
+ },
+ {
+  "ticker": "NAKA",
+  "name": "Nakamoto",
+  "quarter": "2026Q3",
+  "arrivedBtc": 0,
+  "miner": false,
+  "btcHeld": 4283,
+  "btcBasis": "reported",
+  "filing": "0001628280-26-073455"
+ },
+ {
+  "ticker": "GME",
+  "name": "GameStop",
+  "quarter": "2025Q2",
+  "arrivedBtc": 0,
+  "miner": false,
+  "btcHeld": 4710,
+  "btcBasis": "reported",
+  "filing": "0001326380-26-000075"
+ },
+ {
+  "ticker": "GME",
+  "name": "GameStop",
+  "quarter": "2025Q3",
+  "arrivedBtc": 0,
+  "miner": false,
+  "btcHeld": 4710,
+  "btcBasis": "reported",
+  "filing": "0001326380-25-000098"
+ },
+ {
+  "ticker": "GME",
+  "name": "GameStop",
+  "quarter": "2025Q4",
+  "arrivedBtc": 0,
+  "miner": false,
+  "btcHeld": 4709,
+  "btcBasis": "reported",
+  "filing": "0001326380-26-000075"
+ },
+ {
+  "ticker": "GME",
+  "name": "GameStop",
+  "quarter": "2026Q1",
+  "arrivedBtc": 0,
+  "miner": false,
+  "btcHeld": 4709,
+  "btcBasis": "reported",
+  "filing": "0001326380-26-000025"
+ },
+ {
+  "ticker": "GME",
+  "name": "GameStop",
+  "quarter": "2026Q2",
+  "arrivedBtc": 0,
+  "miner": false,
+  "btcHeld": 2000,
+  "btcBasis": "reported",
+  "filing": "0001326380-26-000055"
+ },
+ {
+  "ticker": "GME",
+  "name": "GameStop",
+  "quarter": "2026Q3",
+  "arrivedBtc": 0,
+  "miner": false,
+  "btcHeld": 3858,
+  "btcBasis": "reported",
+  "filing": "0001326380-26-000075"
+ },
+ {
+  "ticker": "RIOT",
+  "name": "Riot Platforms",
+  "quarter": "2024Q1",
+  "arrivedBtc": 0,
+  "miner": true,
+  "btcHeld": 8490,
+  "btcBasis": "reported",
+  "filing": "0001558370-25-006119"
+ },
+ {
+  "ticker": "RIOT",
+  "name": "Riot Platforms",
+  "quarter": "2024Q2",
+  "arrivedBtc": 0,
+  "miner": true,
+  "btcHeld": 9334,
+  "btcBasis": "reported",
+  "filing": "0001558370-25-009896"
+ },
+ {
+  "ticker": "RIOT",
+  "name": "Riot Platforms",
+  "quarter": "2024Q3",
+  "arrivedBtc": 0,
+  "miner": true,
+  "btcHeld": 10427,
+  "btcBasis": "reported",
+  "filing": "0001104659-25-104466"
+ },
+ {
+  "ticker": "RIOT",
+  "name": "Riot Platforms",
+  "quarter": "2024Q4",
+  "arrivedBtc": 0,
+  "miner": true,
+  "btcHeld": 17722,
+  "btcBasis": "reported",
+  "filing": "0001104659-26-122417"
+ },
+ {
+  "ticker": "RIOT",
+  "name": "Riot Platforms",
+  "quarter": "2025Q1",
+  "arrivedBtc": 0,
+  "miner": true,
+  "btcHeld": 19223,
+  "btcBasis": "reported",
+  "filing": "0001104659-26-053120"
+ },
+ {
+  "ticker": "RIOT",
+  "name": "Riot Platforms",
+  "quarter": "2025Q2",
+  "arrivedBtc": 0,
+  "miner": true,
+  "btcHeld": 19273,
+  "btcBasis": "reported",
+  "filing": "0001104659-26-093448"
+ },
+ {
+  "ticker": "RIOT",
+  "name": "Riot Platforms",
+  "quarter": "2025Q3",
+  "arrivedBtc": 0,
+  "miner": true,
+  "btcHeld": 19287,
+  "btcBasis": "reported",
+  "filing": "0001104659-26-122417"
+ },
+ {
+  "ticker": "RIOT",
+  "name": "Riot Platforms",
+  "quarter": "2025Q4",
+  "arrivedBtc": 0,
+  "miner": true,
+  "btcHeld": 18005,
+  "btcBasis": "reported",
+  "filing": "0001104659-26-122417"
+ },
+ {
+  "ticker": "RIOT",
+  "name": "Riot Platforms",
+  "quarter": "2026Q1",
+  "arrivedBtc": 0,
+  "miner": true,
+  "btcHeld": 15679,
+  "btcBasis": "reported",
+  "filing": "0001104659-26-053120"
+ },
+ {
+  "ticker": "RIOT",
+  "name": "Riot Platforms",
+  "quarter": "2026Q2",
+  "arrivedBtc": 0,
+  "miner": true,
+  "btcHeld": 11380,
+  "btcBasis": "reported",
+  "filing": "0001104659-26-093448"
+ },
+ {
+  "ticker": "RIOT",
+  "name": "Riot Platforms",
+  "quarter": "2026Q3",
+  "arrivedBtc": 0,
+  "miner": true,
+  "btcHeld": 2418,
+  "btcBasis": "reported",
+  "filing": "0001104659-26-122417"
+ }
+]
