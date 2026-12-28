@@ -1,6 +1,6 @@
 # Flowglass: design
 
-Status: draft for approval. 2026-12-28.
+Status: approved by the owner on 2026-12-28, with ETF inflows and outflows added and the site staying non-commercial.
 
 ## Intent
 
@@ -36,7 +36,7 @@ Trading signals, price forecasts, liquidations, other coins, accounts, alerts, a
 
 ## Pages and charts
 
-Navigation: **Yield & risk · Who holds it · Who's absorbing it · Is it used · Against other money · Methods**
+Navigation: **Yield & risk · ETF flows · Who holds it · Who's absorbing it · Is it used · Against other money · Methods**
 
 Every data page has the same order: a question as title, a one-sentence answer generated from the data, one large chart, two to four smaller charts, then a collapsed method, source and data table.
 
@@ -61,7 +61,18 @@ Moneys: idle dollars, dollars in 3-month T-bills, euros at the ECB deposit rate,
 
 Bitcoin lending yields are not charted at launch. The method note explains that they come from lending to a borrower who can fail, not from Bitcoin.
 
-### 2. Who holds it
+### 2. ETF flows
+
+"Is money going into Bitcoin funds, or coming out?"
+
+1. **Inflows and outflows (large).** Quarterly bars: money in above zero, money out below, with a net line. US dollars.
+2. Inflows and outflows by fund, for the chosen quarter.
+3. Running total of net flow since launch.
+4. Bitcoin held by the funds.
+
+Source: creations and redemptions in each fund's SEC filings. The page says the figures are quarterly and gives the last quarter covered. A fund that reports only one side shows the other as "not reported", never zero.
+
+### 3. Who holds it
 
 1. **Share of supply (large).** Stacked area: ETFs, public companies, exchanges, everyone else.
 2. ETF holdings by fund, quarterly.
@@ -69,25 +80,25 @@ Bitcoin lending yields are not charted at launch. The method note explains that 
 
 Exchange balances may include coins held for funds or companies. If the overlap cannot be measured, exchanges become a separate chart and not a slice of the stack. Government holdings wait for a verified primary source.
 
-### 3. Who's absorbing it
+### 4. Who's absorbing it
 
 1. **New coins against buying (large).** Per quarter: coins mined beside the net change in ETF and company holdings.
 2. ETF net change by fund, blue for in and red for out.
 3. Absorption ratio: net buying divided by new coins.
 
-### 4. Is it used
+### 5. Is it used
 
 1. **Fees paid per day in BTC (large).**
 2. Transactions per day.
 3. Active addresses, captioned "addresses are not people".
 
-### 5. Against other money
+### 6. Against other money
 
 1. **Size (large).** Bitcoin, M2 and US federal debt in dollars, log scale. Gold's total value is added only if a sourced above-ground stock figure is found.
 2. Yearly supply growth: Bitcoin against M2.
 3. Bitcoin priced in gold.
 
-### 6. Methods
+### 7. Methods
 
 Formulas, sources, licences, update times, known gaps and a "not financial advice" note.
 
@@ -98,11 +109,12 @@ Formulas, sources, licences, update times, known gaps and a "not financial advic
 - **Risk:** standard deviation of monthly dollar returns × √12, on that basis. Averaging lowers the figure for every money, and the chart says so.
 - **Worst fall:** largest drop from an earlier peak, in dollars before inflation, on that basis. It will be shallower than daily figures; a first daily check gave Bitcoin −53% over three years to 30 Nov 2026.
 - **T-bill return:** the 3-month rate accrued daily. An approximation, labelled as such.
+- **ETF inflow and outflow:** value of shares created and redeemed in the quarter. Year-to-date filings are turned into quarters by subtraction. Check: opening net assets + in − out + operating result = closing net assets, within 1%.
 - **ETF net change:** change in BTC held between quarter ends. Fees paid in BTC make it slightly lower than true net flow.
 
 ## Coverage rules (builder's calls)
 
-- **Launch order:** Yield & risk, Is it used and Against other money can ship first. The two holder pages and the yield-against-ETF chart follow once the ETF total passes the next rule.
+- **Launch order:** ETF flows, Yield & risk, Is it used and Against other money are the launch set. The site does not launch without ETF flows. The two holder pages follow if their coverage is not ready.
 - **ETF total:** published when the funds included hold at least 90% of the fund Bitcoin we can identify. It always shows "x of 12 funds", and estimates are marked. A fund joining the data never counts as buying.
 - **Public companies:** a reviewed list of SEC filers holding at least 1,000 BTC. The chart is titled "US-filing companies"; non-US holders are named in the note as missing.
 - **Buying:** only changes in holdings already tracked. Coins that arrive through a listing, merger, contribution or fund conversion are shown as "transferred in" and left out of the absorption ratio. Coins that miners keep are listed separately.
@@ -165,11 +177,7 @@ Unit tests for every formula using small hand-worked cases; parser tests on save
 
 ## Decided by the owner
 
-Bitcoin only; treated as money; yield and risk compared with other moneys; charts over text; own data collection; Next.js, Vercel and a public repo under `ojies`; the name Flowglass; quarterly SEC data at launch.
-
-## Open for the owner
-
-Whether the site stays non-commercial for good. The design assumes yes. If not, Coin Metrics must be replaced before launch, because it feeds every data page.
+Bitcoin only; treated as money; yield and risk compared with other moneys; charts over text; own data collection; Next.js, Vercel and a public repo under `ojies`; the name Flowglass; quarterly SEC data at launch; ETF inflows and outflows included; non-commercial.
 
 ## Left to the builder
 
