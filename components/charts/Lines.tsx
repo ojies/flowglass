@@ -40,12 +40,11 @@ export function Lines({ series, unit, label, height = 300, ranges, initialYears,
   const isLog = scale === 'log' && canLog;
 
   const roomy = width >= 560, named = series.length > 1 && roomy;
-  const m = { top: 12, right: named ? 132 : 12, bottom: 26, left: 56 };
+  const m = { top: 12, right: named ? 132 : 20, bottom: 26, left: 56 };
   const x = scaleUtc().domain(view).range([m.left, width - m.right]);
   const [lo, hi] = extent(values) as [number, number];
-  const y = (isLog ? scaleLog() : scaleLinear())
-    .domain(isLog ? [lo, hi] : [zero ? Math.min(0, lo) : lo, zero ? Math.max(0, hi) : hi]).nice()
-    .range([height - m.bottom, m.top]);
+  const y = (isLog ? scaleLog().domain([lo, hi]).nice()
+    : scaleLinear().domain([zero ? Math.min(0, lo) : lo, zero ? Math.max(0, hi) : hi]).nice(5)).range([height - m.bottom, m.top]);
   const ticks = isLog ? y.ticks().filter((t) => Number.isInteger(Math.log10(t) + 1e-9) || Math.abs(Math.log10(t) - Math.round(Math.log10(t))) < 1e-6) : y.ticks(5);
   const yTicks = ticks.length >= 2 ? ticks : y.ticks(4);
   const path = line<Pt>().x((p) => x(p.t)).y((p) => y(p.v));
@@ -78,7 +77,7 @@ export function Lines({ series, unit, label, height = 300, ranges, initialYears,
         )}
       </div>
       {series.length > 1 && !named && <Legend keys={series} />}
-      <svg data-chart width={width} height={height} role="img" aria-label={`${label}. Use the arrow keys to read values.`} tabIndex={0}
+      <svg data-chart viewBox={`0 0 ${width} ${height}`} width={width} height={height} role="img" aria-label={`${label}. Use the arrow keys to read values.`} tabIndex={0}
         onFocus={() => setCursor((c) => c ?? lead.points.length - 1)} onBlur={() => setCursor(null)}
         onKeyDown={stepKeys(lead.points.length, index, setCursor)}
         onPointerMove={(e) => setCursor(at(lead.points, x.invert(e.clientX - e.currentTarget.getBoundingClientRect().left).getTime()))}
@@ -115,7 +114,7 @@ export function Lines({ series, unit, label, height = 300, ranges, initialYears,
       <Tooltip reading={reading} x={here ? x(here.t) : 0} width={width} />
       {ranges && (
         <div className="strip">
-          <svg width={width} height={36} aria-hidden="true">
+          <svg viewBox={`0 0 ${width} 36`} preserveAspectRatio="none" aria-hidden="true">
             <path d={line<Pt>().x((p) => strip(p.t)).y((p) => stripY(p.v))(data[0]!.points.filter((p) => !isLog || p.v > 0))!} fill="none" stroke={COLORS.rest} strokeWidth="1.5" />
             <rect x={strip(view[0])} width={Math.max(0, strip(view[1]) - strip(view[0]))} height={36} className="window" />
           </svg>

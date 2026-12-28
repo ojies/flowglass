@@ -63,6 +63,20 @@ export function Tooltip({ reading, x, width }: { reading: Reading | null; x: num
   );
 }
 
+const hits = (a: number[], b: number[]) => a[1]! > b[0]! && a[0]! < b[1]! && a[3]! > b[2]! && a[2]! < b[3]!;
+
+/** Puts each label beside its dot, or above or below when something is in the way. */
+export function placeLabels(dots: { x: number; y: number; w: number }[]): { x: number; y: number }[] {
+  const taken = dots.map((d) => [d.x - 10, d.x + 10, d.y - 10, d.y + 10]);
+  return dots.map((d) => {
+    const spots = [[16, 0], [0, -20], [0, 22], [16, -34], [16, 36], [16, -50], [16, 52]].map(([dx, dy]) => ({ x: d.x + dx!, y: d.y + dy! }));
+    const box = (s: { x: number; y: number }) => [s.x, s.x + d.w, s.y - 8, s.y + 8];
+    const spot = spots.find((s) => !taken.some((t) => hits(box(s), t))) ?? spots[0]!;
+    taken.push(box(spot));
+    return spot;
+  });
+}
+
 /** Moves labels apart so none overlap, keeping their order. */
 export function spread(ys: number[], gap: number, top: number, bottom: number): number[] {
   const order = ys.map((y, i) => ({ y, i })).sort((a, b) => a.y - b.y);

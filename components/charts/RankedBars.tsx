@@ -1,9 +1,13 @@
-import { format, type ValueUnit } from '@/lib/format';
+import { format, signed, type ValueUnit } from '@/lib/format';
 
 export type RankedRow = { id: string; label: string; value: number; color: string; note?: string };
 
 /** Horizontal bars; when any value is negative, zero sits inside the plot. */
-export function RankedBars({ rows, unit, label }: { rows: RankedRow[]; unit: ValueUnit; label: string }) {
+export function RankedBars({ rows, unit, label, plus }: {
+  rows: RankedRow[]; unit: ValueUnit; label: string;
+  /** Show a plus sign on gains. */
+  plus?: boolean;
+}) {
   const hi = Math.max(0, ...rows.map((r) => r.value)), lo = Math.min(0, ...rows.map((r) => r.value)), span = hi - lo || 1;
   return (
     <ul className="chart ranked" aria-label={label}>
@@ -15,7 +19,7 @@ export function RankedBars({ rows, unit, label }: { rows: RankedRow[]; unit: Val
               left: `${((Math.min(0, r.value) - lo) / span) * 100}%`, width: `${Math.max(0.4, (Math.abs(r.value) / span) * 100)}%`, background: r.color,
             }} />
           </span>
-          <b>{format(unit, r.value)}</b>
+          <b>{(plus ? signed : format)(unit, r.value)}</b>
         </li>
       ))}
     </ul>

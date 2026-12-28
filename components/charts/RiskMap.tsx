@@ -2,7 +2,7 @@
 import { scaleLinear } from 'd3-scale';
 import { useState } from 'react';
 import { format, signed } from '@/lib/format';
-import { Choices, spread } from './parts';
+import { Choices, placeLabels } from './parts';
 import { useWidth } from './useWidth';
 
 export type MoneyPoint = { id: string; label: string; color: string; realReturn: number; risk: number; worstFall: number };
@@ -18,7 +18,7 @@ export function RiskMap({ periods, initial, label, height = 430 }: { periods: Pe
   const all = periods.flatMap((p) => p.points);
   const x = scaleLinear().domain([0, Math.max(...all.map((p) => p.risk))]).nice().range([m.left + 14, width - m.right]);
   const y = scaleLinear().domain([Math.min(0, ...all.map((p) => p.realReturn)), Math.max(...all.map((p) => p.realReturn))]).nice().range([height - m.bottom, m.top]);
-  const labelY = spread(period.points.map((p) => y(p.realReturn)), 18, m.top, height - m.bottom - 4);
+  const labels = placeLabels(period.points.map((p) => ({ x: x(p.risk), y: y(p.realReturn), w: p.label.length * 7.6 })));
   const shown = period.points.find((p) => p.id === picked);
   return (
     <div className="chart" ref={ref}>
@@ -26,7 +26,7 @@ export function RiskMap({ periods, initial, label, height = 430 }: { periods: Pe
         <Choices label="Time range" value={years} onChange={setYears}
           options={periods.map((p) => ({ value: p.years, label: p.years === 1 ? '1 year' : `${p.years} years` }))} />
       </div>
-      <svg data-chart width={width} height={height} role="group" aria-label={label}>
+      <svg data-chart viewBox={`0 0 ${width} ${height}`} width={width} height={height} role="group" aria-label={label}>
         <rect x={m.left} y={y(0)} width={width - m.right - m.left + 14} height={height - m.bottom - y(0)} className="losing" />
         <text className="axis" x={m.left + 8} y={height - m.bottom - 8}>Lost buying power</text>
         {y.ticks(6).map((t) => (
@@ -36,16 +36,16 @@ export function RiskMap({ periods, initial, label, height = 430 }: { periods: Pe
           </g>
         ))}
         {x.ticks(width < 560 ? 4 : 7).map((t) => <text key={t} x={x(t)} y={height - 26} textAnchor="middle">{format('share', t, true)}</text>)}
-        <text className="axis" x={m.left} y={12}>Yearly change in buying power, after inflation</text>
-        <text className="axis" x={width - m.right + 14} y={height - 6} textAnchor="end">Risk: how much its value swings in a year</text>
+        <text className="axis" x={0} y={12}>Yearly change in buying power, after inflation</text>
+        <text className="axis" x={width < 560 ? width : width - m.right + 14} y={height - 6} textAnchor="end">Risk: how much its value swings in a year</text>
         {period.points.map((p, i) => (
           <g key={p.id} tabIndex={0} role="img" className="money"
             aria-label={`${p.label}: ${signed('share', p.realReturn)} a year after inflation, risk ${format('share', p.risk)}, worst fall ${format('share', p.worstFall)}`}
             onPointerEnter={() => setPicked(p.id)} onPointerLeave={() => setPicked(null)} onFocus={() => setPicked(p.id)} onBlur={() => setPicked(null)}>
             <circle cx={x(p.risk)} cy={y(p.realReturn)} r="22" fill="transparent" />
-            {Math.abs(labelY[i]! - y(p.realReturn)) > 3 && <line x1={x(p.risk)} y1={y(p.realReturn)} x2={x(p.risk) + 14} y2={labelY[i]} stroke={p.color} />}
+            {Math.abs(labels[i]!.y - y(p.realReturn)) > 24 && <line x1={x(p.risk)} y1={y(p.realReturn)} x2={labels[i]!.x + 4} y2={labels[i]!.y} stroke={p.color} />}
             <circle data-money={p.id} cx={x(p.risk)} cy={y(p.realReturn)} r="9" fill={p.color} stroke="#fff" strokeWidth="2" className="dot" />
-            <text className="name" x={x(p.risk) + 16} y={labelY[i]} dy="0.32em">{p.label}</text>
+            <text className="name" x={labels[i]!.x} y={labels[i]!.y} dy="0.32em">{p.label}</text>
           </g>
         ))}
       </svg>

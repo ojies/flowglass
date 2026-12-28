@@ -13,15 +13,15 @@ export type FlowRow = { quarter: string; inflow: number; outflow: number; net: n
 export function FlowBars({ rows, label, height = 380 }: { rows: FlowRow[]; label: string; height?: number }) {
   const [ref, width] = useWidth<HTMLDivElement>();
   const [cursor, setCursor] = useState<number | null>(null);
-  const m = { top: 14, right: 12, bottom: 28, left: 56 };
+  const m = { top: 14, right: 24, bottom: 28, left: 56 };
   const x = scaleBand().domain(rows.map((r) => r.quarter)).range([m.left, width - m.right]).padding(0.32);
-  const y = scaleLinear().domain([-Math.max(...rows.map((r) => r.outflow)), Math.max(...rows.map((r) => r.inflow))]).nice().range([height - m.bottom, m.top]);
+  const y = scaleLinear().domain([-Math.max(...rows.map((r) => r.outflow)), Math.max(...rows.map((r) => r.inflow))]).nice(6).range([height - m.bottom, m.top]);
   const mid = (q: string) => x(q)! + x.bandwidth() / 2, every = Math.ceil(rows.length / Math.max(1, Math.floor(width / 78)));
   const here = cursor === null ? null : rows[cursor]!;
   return (
     <div className="chart" ref={ref}>
       <Legend keys={[{ id: 'in', label: 'Money in', color: COLORS.in }, { id: 'out', label: 'Money out', color: COLORS.out }, { id: 'net', label: 'Net', color: COLORS.ink }]} />
-      <svg data-chart width={width} height={height} role="img" aria-label={`${label}. Use the arrow keys to read values.`} tabIndex={0}
+      <svg data-chart viewBox={`0 0 ${width} ${height}`} width={width} height={height} role="img" aria-label={`${label}. Use the arrow keys to read values.`} tabIndex={0}
         onFocus={() => setCursor((c) => c ?? rows.length - 1)} onBlur={() => setCursor(null)} onKeyDown={stepKeys(rows.length, cursor, setCursor)}
         onPointerMove={(e) => setCursor(Math.max(0, Math.min(rows.length - 1, Math.floor((e.clientX - e.currentTarget.getBoundingClientRect().left - m.left) / x.step()))))}
         onPointerLeave={() => setCursor(null)}>

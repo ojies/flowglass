@@ -15,18 +15,18 @@ export function Columns({ rows, keys, unit, label, height = 260, negative }: {
 }) {
   const [ref, width] = useWidth<HTMLDivElement>();
   const [cursor, setCursor] = useState<number | null>(null);
-  const m = { top: 12, right: 12, bottom: 28, left: 56 };
+  const m = { top: 12, right: 24, bottom: 28, left: 56 };
   const x = scaleBand().domain(rows.map((r) => r.quarter)).range([m.left, width - m.right]).paddingInner(0.28).paddingOuter(0.1);
   const inner = scaleBand().domain(keys.map((k) => k.id)).range([0, x.bandwidth()]).paddingInner(0.08);
   const all = rows.flatMap((r) => keys.map((k) => r.values[k.id] ?? 0));
-  const y = scaleLinear().domain([Math.min(0, ...all), Math.max(0, ...all)]).nice().range([height - m.bottom, m.top]);
+  const y = scaleLinear().domain([Math.min(0, ...all), Math.max(0, ...all)]).nice(5).range([height - m.bottom, m.top]);
   const every = Math.ceil(rows.length / Math.max(1, Math.floor((width - 60) / 66)));
   const here = cursor === null ? null : rows[cursor]!;
   const mid = (q: string) => x(q)! + x.bandwidth() / 2;
   return (
     <div className="chart" ref={ref}>
       {keys.length > 1 && <Legend keys={keys} />}
-      <svg data-chart width={width} height={height} role="img" aria-label={`${label}. Use the arrow keys to read values.`} tabIndex={0}
+      <svg data-chart viewBox={`0 0 ${width} ${height}`} width={width} height={height} role="img" aria-label={`${label}. Use the arrow keys to read values.`} tabIndex={0}
         onFocus={() => setCursor((c) => c ?? rows.length - 1)} onBlur={() => setCursor(null)} onKeyDown={stepKeys(rows.length, cursor, setCursor)}
         onPointerMove={(e) => setCursor(Math.max(0, Math.min(rows.length - 1, Math.floor((e.clientX - e.currentTarget.getBoundingClientRect().left - m.left) / x.step()))))}
         onPointerLeave={() => setCursor(null)}>

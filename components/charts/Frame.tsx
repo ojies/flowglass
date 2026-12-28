@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { SaveCsv } from '../SaveCsv';
 
 export type Source = { name: string; url: string; licence?: string };
 export type Table = { head: string[]; rows: (string | number)[][] };
@@ -12,7 +13,7 @@ export function Frame({ question, answer, source, asOf, estimated, note, table, 
     <section className={lead ? 'frame lead' : 'frame'}>
       <Heading>{question}</Heading>
       {answer && <p className="answer">{answer}</p>}
-      {children}
+      <div className="panel">{children}</div>
       {note && <p className="note">{note}</p>}
       <p className="source">
         Data to {asOf}, from {source.map((s, i) => (
@@ -21,6 +22,7 @@ export function Frame({ question, answer, source, asOf, estimated, note, table, 
       </p>
       <details>
         <summary>See the numbers</summary>
+        <SaveCsv name={question.toLowerCase().replace(/[^a-z0-9$]+/g, '-').replace(/^-|-$/g, '')} />
         <div className="table" tabIndex={0} role="region" aria-label={`Numbers behind: ${question}`}>
           <table>
             <thead><tr>{table.head.map((h) => <th key={h} scope="col">{h}</th>)}</tr></thead>

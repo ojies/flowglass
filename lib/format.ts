@@ -1,4 +1,4 @@
-export type ValueUnit = 'usd' | 'price' | 'btc' | 'pct' | 'share' | 'count' | 'ratio' | 'hundred';
+export type ValueUnit = 'usd' | 'price' | 'btc' | 'pct' | 'share' | 'count' | 'ratio' | 'hundred' | 'ounces';
 
 const compact = (v: number, digits: number) =>
   new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: digits }).format(v);
@@ -15,6 +15,7 @@ export function format(unit: ValueUnit, value: number, short = false): string {
     case 'pct': return `${sign}${plain(v, short ? 1 : 2)}%`;
     case 'share': return `${sign}${plain(v * 100, 1)}%`;
     case 'count': return `${sign}${v >= 1e4 ? compact(v, short ? 1 : 2).replace('K', 'k') : plain(v, 1)}`;
+    case 'ounces': return `${sign}${plain(v, v < 10 ? 2 : 1)}${short ? '' : ' oz'}`;
     case 'ratio': return `${sign}${plain(v, 2)}×`;
   }
 }

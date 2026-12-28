@@ -11,7 +11,7 @@ export function FundFlows({ rows, quarters, label }: { rows: FundFlow[]; quarter
   const now = rows.filter((r) => r.quarter === quarter)
     .sort((a, b) => (b.inflow ?? 0) + (b.outflow ?? 0) - (a.inflow ?? 0) - (a.outflow ?? 0));
   const max = Math.max(...now.map((r) => Math.max(r.inflow ?? 0, r.outflow ?? 0)));
-  const bar = (v: number, side: 'in' | 'out') => (
+  const bar = (v: number, side: 'in' | 'out') => v > 0 && (
     <span {...{ [`data-${side}`]: '' }} className="bar" style={{ width: `${Math.max(0.4, (v / max) * 100)}%`, background: COLORS[side] }} />
   );
   return (

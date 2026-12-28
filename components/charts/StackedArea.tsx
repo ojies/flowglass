@@ -13,7 +13,7 @@ export function StackedArea({ rows, keys, unit, label, height = 340 }: {
 }) {
   const [ref, width] = useWidth<HTMLDivElement>();
   const [cursor, setCursor] = useState<number | null>(null);
-  const m = { top: 12, right: 24, bottom: 28, left: 56 };
+  const m = { top: 12, right: 32, bottom: 28, left: 56 };
   const x = scalePoint().domain(rows.map((r) => r.quarter)).range([m.left, width - m.right]);
   const total = (r: (typeof rows)[number]) => keys.reduce((a, k) => a + r.values[k.id]!, 0);
   const y = scaleLinear().domain([0, Math.max(...rows.map(total))]).nice().range([height - m.bottom, m.top]);
@@ -23,7 +23,7 @@ export function StackedArea({ rows, keys, unit, label, height = 340 }: {
   return (
     <div className="chart" ref={ref}>
       <Legend keys={keys} />
-      <svg data-chart width={width} height={height} role="img" aria-label={`${label}. Use the arrow keys to read values.`} tabIndex={0}
+      <svg data-chart viewBox={`0 0 ${width} ${height}`} width={width} height={height} role="img" aria-label={`${label}. Use the arrow keys to read values.`} tabIndex={0}
         onFocus={() => setCursor((c) => c ?? rows.length - 1)} onBlur={() => setCursor(null)} onKeyDown={stepKeys(rows.length, cursor, setCursor)}
         onPointerMove={(e) => setCursor(Math.max(0, Math.min(rows.length - 1, Math.round((e.clientX - e.currentTarget.getBoundingClientRect().left - m.left) / x.step()))))}
         onPointerLeave={() => setCursor(null)}>

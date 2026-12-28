@@ -6,6 +6,7 @@ import { FlowBars } from '@/components/charts/FlowBars';
 import { Frame } from '@/components/charts/Frame';
 import { FundFlows } from '@/components/charts/FundFlows';
 import { Lines } from '@/components/charts/Lines';
+import { placeLabels } from '@/components/charts/parts';
 import { RiskMap } from '@/components/charts/RiskMap';
 
 afterEach(cleanup);
@@ -84,4 +85,24 @@ test('a frame always shows its source, date and data table', () => {
   expect(screen.getByText(/24 Dec 2026/)).toBeTruthy();
   expect(screen.getByText(/estimated/i)).toBeTruthy();
   expect(screen.getByRole('table', { hidden: true })).toBeTruthy();
+});
+
+test('map labels never sit on another dot or label', () => {
+  const dots = [{ x: 70, y: 100, w: 95 }, { x: 72, y: 116, w: 80 }, { x: 138, y: 103, w: 40 }];
+  const labels = placeLabels(dots);
+  const boxes = labels.map((l, i) => ({ l: l.x, r: l.x + dots[i]!.w, t: l.y - 7, b: l.y + 7 }));
+  boxes.forEach((b, i) => {
+    dots.forEach((d) => expect(d.x + 9 > b.l && d.x - 9 < b.r && d.y + 9 > b.t && d.y - 9 < b.b).toBe(false));
+    boxes.slice(i + 1).forEach((o) => expect(o.r > b.l && o.l < b.r && o.b > b.t && o.t < b.b).toBe(false));
+  });
+});
+test('a chart scales down before it has measured its box', () => {
+  const { container } = render(<FlowBars label="Flows" rows={rows} />);
+  expect(container.querySelector('[data-chart]')!.getAttribute('viewBox')).toBe('0 0 720 380');
+});
+test('a flow of zero has no bar', () => {
+  render(<FundFlows label="By fund" quarters={['2026Q3']} rows={[{ ticker: 'MSBT', quarter: '2026Q3', inflow: 4e8, outflow: 0, calculated: false }]} />);
+  const row = screen.getByTestId('fund-MSBT');
+  expect(row.querySelector('[data-out]')).toBeNull();
+  expect(within(row).getByText('$0')).toBeTruthy();
 });

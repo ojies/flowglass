@@ -4,3 +4,6 @@ export const COLORS = {
   idle: '#35524E',
   in: '#1F6FD1', out: '#C8412B', ink: '#12302C', quiet: '#55706B', line: '#D3E0DC', rest: '#B9CBC6',
 } as const;
+
+/** Both groups hold bitcoin, so both wear its orange, light and dark. */
+export const HOLDER_COLORS = { etf: '#DB6A00', companies: '#7A3300' } as const;
