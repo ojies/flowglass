@@ -30,7 +30,20 @@ export const fundQuarterSchema = z.object({
   filing: z.string(),
 });
 
+export const companyQuarterSchema = z.object({
+  ticker: z.string().min(1),
+  name: z.string().min(1),
+  quarter: quarterKey,
+  btcHeld: z.number().nonnegative(),
+  btcBasis: z.enum(['reported', 'estimated']),
+  /** Coins that came with a merger or contribution, not bought in the market. */
+  arrivedBtc: z.number().nonnegative(),
+  miner: z.boolean(),
+  filing: z.string(),
+});
+
 export type Series = z.infer<typeof seriesSchema>;
 export type Point = Series['points'][number];
 export type Unit = Series['unit'];
 export type FundQuarter = z.infer<typeof fundQuarterSchema>;
+export type CompanyQuarter = z.infer<typeof companyQuarterSchema>;

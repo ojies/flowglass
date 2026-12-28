@@ -1,0 +1,102 @@
+[
+  {
+    "ticker": "MSTR",
+    "name": "Strategy",
+    "cik": 1050446,
+    "miner": false,
+    "fromFilings": {
+      "2025Q1": {
+        "btc": 528185,
+        "filing": "0000950170-25-063536"
+      },
+      "2025Q2": {
+        "btc": 597325,
+        "filing": "0000950170-25-102209"
+      },
+      "2025Q3": {
+        "btc": 640031,
+        "filing": "0001193125-25-262568"
+      }
+    }
+  },
+  {
+    "ticker": "XXI",
+    "name": "Twenty One Capital",
+    "cik": 2070457,
+    "miner": false,
+    "arrivals": {
+      "2025Q4": 33015
+    }
+  },
+  {
+    "ticker": "MARA",
+    "name": "MARA Holdings",
+    "cik": 1507605,
+    "miner": true
+  },
+  {
+    "ticker": "ASST",
+    "name": "Strive",
+    "cik": 1920406,
+    "miner": false,
+    "arrivals": {
+      "2026Q1": 5048
+    }
+  },
+  {
+    "ticker": "SMLR",
+    "name": "Semler Scientific",
+    "cik": 1554859,
+    "miner": false
+  },
+  {
+    "ticker": "HUT",
+    "name": "Hut 8",
+    "cik": 1964789,
+    "miner": true
+  },
+  {
+    "ticker": "TSLA",
+    "name": "Tesla",
+    "cik": 1318605,
+    "miner": false
+  },
+  {
+    "ticker": "CLSK",
+    "name": "CleanSpark",
+    "cik": 827876,
+    "miner": true
+  },
+  {
+    "ticker": "XYZ",
+    "name": "Block",
+    "cik": 1512673,
+    "miner": false
+  },
+  {
+    "ticker": "NAKA",
+    "name": "Nakamoto",
+    "cik": 1946573,
+    "miner": false,
+    "reviewed": [
+      "2025Q3"
+    ]
+  },
+  {
+    "ticker": "GME",
+    "name": "GameStop",
+    "cik": 1326380,
+    "miner": false,
+    "trustCount": true,
+    "openedEmpty": "2025Q2",
+    "reviewed": [
+      "2025Q2"
+    ]
+  },
+  {
+    "ticker": "RIOT",
+    "name": "Riot Platforms",
+    "cik": 1167419,
+    "miner": true
+  }
+]

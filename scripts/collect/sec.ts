@@ -1,3 +1,4 @@
+import { previousQuarter, quarterEnd, quarterOf } from '@/lib/quarters';
 import type { FundQuarter } from '@/lib/types';
 
 export type FundConfig = {
@@ -9,21 +10,12 @@ export type FundConfig = {
   /** Assets moved in (+) or out (−) without a purchase or redemption, such as a spin-off. */
   transfersUsd?: Record<string, number>;
 };
-type Fact = { start?: string; end: string; val: number; accn: string; filed: string };
-type Facts = { facts: Record<string, Record<string, { units: Record<string, Fact[]> }>> };
+export type Fact = { start?: string; end: string; val: number; accn: string; filed: string };
+export type Facts = { facts: Record<string, Record<string, { units: Record<string, Fact[]> }>> };
 type Found = { value: number; accn: string };
 
 const FIRST_QUARTER = '2024Q1';
 const TOLERANCE = 0.01;
-const ENDS = ['03-31', '06-30', '09-30', '12-31'];
-
-export const quarterEnd = (q: string) => `${q.slice(0, 4)}-${ENDS[Number(q[5]) - 1]}`;
-export const previousQuarter = (q: string) =>
-  q[5] === '1' ? `${Number(q.slice(0, 4)) - 1}Q4` : `${q.slice(0, 5)}${Number(q[5]) - 1}`;
-export function quarterOf(date: string): string | null {
-  const i = ENDS.indexOf(date.slice(5));
-  return i < 0 ? null : `${date.slice(0, 4)}Q${i + 1}`;
-}
 const days = (a: string, b: string) => (Date.parse(b) - Date.parse(a)) / 86_400_000;
 
 export function ytdToQuarters(totals: (number | null)[]): (number | null)[] {
@@ -47,11 +39,11 @@ function onePerPeriod(rows: Fact[], newest = true): Fact[] {
   return [...byPeriod.values()];
 }
 
-function rowsFor(facts: Facts, tag: string, unit: (u: string) => boolean, newest = true): Fact[] {
+export function rowsFor(facts: Facts, tag: string, unit: (u: string) => boolean, newest = true): Fact[] {
   const units = Object.values(facts.facts).flatMap((ns) => (ns[tag] ? Object.entries(ns[tag].units) : []));
   return onePerPeriod(units.filter(([u]) => unit(u)).flatMap(([, rows]) => rows), newest);
 }
-const usd = (u: string) => u === 'USD';
+export const usd = (u: string) => u === 'USD';
 
 function flowByQuarter(facts: Facts, tag: string, signed: boolean, newest = true): Map<string, Found> {
   const rows = rowsFor(facts, tag, usd, newest).filter((r) => r.start && quarterOf(r.end))
