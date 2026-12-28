@@ -1,5 +1,7 @@
 import { describe, expect, test } from 'vitest';
-import { describeGaps } from '@/scripts/collect/funds';
+import fixture from '../fixtures/funds-2026q3.json';
+import configs from '@/scripts/collect/funds.json';
+import { describeGaps, keepGood } from '@/scripts/collect/funds';
 import { parseFund, ytdToQuarters, type FundConfig } from '@/scripts/collect/sec';
 
 type Fact = { start?: string; end: string; val: number; accn?: string; filed?: string };
@@ -99,4 +101,30 @@ test('missing flow figures are named once per fund and quarter', () => {
   const gap = (ticker: string, quarter: string, missing: 'inflow' | 'outflow') => ({ ticker, quarter, missing });
   expect(describeGaps([gap('BTCO', '2026Q3', 'inflow'), gap('BTCO', '2026Q3', 'outflow')])).toBe('blocked: BTCO 2026Q3');
   expect(describeGaps([])).toBeUndefined();
+});
+
+test.each([
+  ['FBTC', 'inflowUsd', 2_251_040_000], ['FBTC', 'outflowUsd', 1_452_820_000],
+  ['GBTC', 'inflowUsd', 40_219_000], ['GBTC', 'outflowUsd', 797_086_000],
+  ['GBTC', 'btcHeld', 126_987.94243], ['IBIT', 'btcHeld', 801_033],
+] as const)('%s %s is read from a saved 2026 Q3 filing', (ticker, field, expected) => {
+  const cfg = configs.find((c) => c.ticker === ticker) as FundConfig;
+  const row = parseFund(fixture[ticker], cfg, () => 83_500).find((r) => r.quarter === '2026Q3')!;
+  expect(Math.abs(row[field]! / expected - 1)).toBeLessThan(1e-4);
+});
+
+const fund = (quarter: string, inflowUsd: number | null, btcHeld: number | null) => ({
+  ticker: 'A', quarter, inflowUsd, outflowUsd: inflowUsd, flowBasis: null, netAssetsUsd: 1, btcHeld, btcBasis: null, filing: 'x',
+});
+const supply = () => 20_000_000;
+test('a figure that stops passing its checks keeps its last good value and is named', () => {
+  const r = keepGood([fund('2026Q2', null, 100)], [fund('2026Q2', 5, 100)], supply);
+  expect(r.rows[0]).toMatchObject({ inflowUsd: 5, btcHeld: 100 });
+  expect(r.blocked).toEqual(['A 2026Q2']);
+});
+test('a fund holding that jumps, collapses or passes 5% of supply is withheld', () => {
+  for (const bad of [301, 33, 1_100_000]) {
+    const r = keepGood([fund('2026Q2', 5, 100), fund('2026Q3', 5, bad)], [], supply);
+    expect(r.rows[1]).toMatchObject({ inflowUsd: 5, btcHeld: null });
+  }
 });

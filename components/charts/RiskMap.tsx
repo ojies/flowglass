@@ -40,7 +40,7 @@ export function RiskMap({ periods, initial, label, height = 430 }: { periods: Pe
         <text className="axis" x={width < 560 ? width : width - m.right + 14} y={height - 6} textAnchor="end">Risk: how much its value swings in a year</text>
         {period.points.map((p, i) => (
           <g key={p.id} tabIndex={0} role="img" className="money"
-            aria-label={`${p.label}: ${signed('share', p.realReturn)} a year after inflation, risk ${format('share', p.risk)}, worst fall ${format('share', p.worstFall)}`}
+            aria-label={`${p.label}: ${signed('share', p.realReturn)} a year after inflation, risk ${format('share', p.risk)}, worst fall of its monthly average ${format('share', p.worstFall)}`}
             onPointerEnter={() => setPicked(p.id)} onPointerLeave={() => setPicked(null)} onFocus={() => setPicked(p.id)} onBlur={() => setPicked(null)}>
             <circle cx={x(p.risk)} cy={y(p.realReturn)} r="22" fill="transparent" />
             {Math.abs(labels[i]!.y - y(p.realReturn)) > 24 && <line x1={x(p.risk)} y1={y(p.realReturn)} x2={labels[i]!.x + 4} y2={labels[i]!.y} stroke={p.color} />}
@@ -54,7 +54,7 @@ export function RiskMap({ periods, initial, label, height = 430 }: { periods: Pe
           <strong>{shown.label}</strong>
           <span>After inflation, a year<b>{signed('share', shown.realReturn)}</b></span>
           <span>Risk<b>{format('share', shown.risk)}</b></span>
-          <span>Worst fall<b>{format('share', shown.worstFall)}</b></span>
+          <span>Worst fall, monthly average<b>{format('share', shown.worstFall)}</b></span>
         </div>
       )}
     </div>

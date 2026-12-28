@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import type { Series } from '@/lib/types';
-import { accrue, annualisedRisk, compareMoneys, drawdown, monthlyAverage, realAnnualReturn } from '@/lib/calc/money';
+import { accrue, annualisedRisk, compareMoneys, drawdown, lastCommonMonth, monthlyAverage, realAnnualReturn } from '@/lib/calc/money';
 
 const s = (id: string, points: [string, number][]): Series => ({
   id, label: id, unit: 'usd', frequency: 'D', source: { name: 'S', url: 'https://example.org', licence: 'public' },
@@ -44,4 +44,11 @@ test('comparison stops at the last month with CPI and idle dollars carry no risk
   expect(rows.every((r) => r.from === '2025-11' && r.to === '2026-11')).toBe(true);
   expect(rows[0]).toMatchObject({ realReturn: 0, risk: 0, worstFall: 0 });
   expect(rows[4]!.realReturn).toBeCloseTo(1.01 ** 12 - 1, 8);
+});
+
+test('a stale interest rate ends the comparison, not carried forward', () => {
+  const to = (id: string, d: string) => s(id, [['2024-01-01', 1], [d, 1]]);
+  const input = { btc: to('btc', '2026-12-01'), gold: to('gold', '2026-11-01'), eurusd: to('eurusd', '2026-12-01'),
+    tbill: to('tbill', '2026-08-03'), ecb: to('ecb', '2026-12-01'), cpi: to('cpi', '2026-11-01') };
+  expect(lastCommonMonth(input)).toBe('2026-08');
 });

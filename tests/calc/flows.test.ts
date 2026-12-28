@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { absorption, quarterTotals } from '@/lib/calc/flows';
+import { absorption, filedQuarters, quarterTotals } from '@/lib/calc/flows';
 import type { CompanyQuarter, FundQuarter } from '@/lib/types';
 
 const f = (ticker: string, quarter: string, inflowUsd: number | null, outflowUsd: number | null, btcHeld: number | null): FundQuarter => ({
@@ -54,4 +54,24 @@ test('coins miners keep are listed apart from buying', () => {
 test('a large holder that has not filed leaves the quarter blank, not a sale', () => {
   expect(absorption('2026Q3', input([f('A', '2026Q2', 0, 0, 100), f('A', '2026Q3', 0, 0, 100), f('B', '2026Q2', 0, 0, 900)],
     [c('S', '2026Q2', 100), c('S', '2026Q3', 100)]))).toBeNull();
+});
+
+test('a quarter only some holders have filed is held back', () => {
+  const rows = [f('A', '2026Q3', 1, 1, 900), f('B', '2026Q3', 1, 1, 100), f('B', '2026Q4', 1, 1, 100)];
+  expect(filedQuarters(rows).map((r) => r.quarter)).toEqual(['2026Q3', '2026Q3']);
+  expect(filedQuarters([...rows, f('A', '2026Q4', 1, 1, 950)])).toHaveLength(4);
+});
+test('a quarter waits for the one before it', () => {
+  const rows = [f('A', '2026Q2', 1, 1, 900), f('B', '2026Q3', 1, 1, 10), f('B', '2026Q4', 1, 1, 10)];
+  expect(filedQuarters(rows).map((r) => r.quarter)).toEqual(['2026Q2']);
+});
+test('a holder back after a missed quarter is neither buying nor arriving', () => {
+  const r = absorption('2026Q3', input([f('A', '2026Q2', 0, 0, 100), f('A', '2026Q3', 0, 0, 100), f('B', '2026Q1', 0, 0, 50), f('B', '2026Q3', 0, 0, 50)],
+    [c('S', '2026Q2', 100), c('S', '2026Q3', 100)]))!;
+  expect(r).toMatchObject({ etfNet: 0, transferredIn: 0 });
+});
+test('miners that have not filed are unknown, not zero', () => {
+  const r = absorption('2026Q3', input([f('A', '2026Q2', 0, 0, 100), f('A', '2026Q3', 0, 0, 100)],
+    [c('S', '2026Q2', 100), c('S', '2026Q3', 100), c('M', '2026Q2', 5, true)]))!;
+  expect(r.minerNet).toBeNull();
 });

@@ -45,7 +45,9 @@ jobs:
       issues: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+      - if: needs.collect.result != 'cancelled'
+        continue-on-error: true
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: refresh
           path: refresh
@@ -62,11 +64,18 @@ jobs:
       # A blocked figure keeps one issue for good, so closing it means "reviewed".
       # A failed source only checks open issues, so a later outage is reported again.
       - name: Open issues for figures that need a person
-        if: always() && hashFiles('refresh/collect-report.json') != ''
+        if: always()
+        shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
+          COLLECT: ${{ needs.collect.result }}
         run: |
-          jq -r 'to_entries[] | select(.value.reason) | [.key, .value.status, .value.reason] | @tsv' refresh/collect-report.json |
+          [ -f refresh/collect-report.json ] || echo '{}' > collect-report.json
+          [ -f refresh/collect-report.json ] && cp refresh/collect-report.json .
+          if [ "$COLLECT" != success ]; then
+            jq '. + {refresh: {status: "failed", reason: "Collecting, testing or building failed, so no new data was published."}}' collect-report.json > r && mv r collect-report.json
+          fi
+          jq -r 'to_entries[] | select(.value.reason) | [.key, .value.status, .value.reason] | @tsv' collect-report.json |
           while IFS=$'\t' read -r source status reason; do
             if [ "$status" = failed ]; then title="$source: source failed"; state=open
             else title="$source: ${reason:0:180}"; state=all; fi

@@ -97,6 +97,9 @@
     "ticker": "RIOT",
     "name": "Riot Platforms",
     "cik": 1167419,
-    "miner": true
+    "miner": true,
+    "reviewed": [
+      "2026Q3"
+    ]
   }
 ]

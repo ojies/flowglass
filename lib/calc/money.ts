@@ -83,7 +83,7 @@ export function moneyIndexes(input: MoneyInput, from: string, to: string): Recor
 }
 
 export function lastCommonMonth(input: MoneyInput): string {
-  return [input.cpi, input.btc, input.gold, input.eurusd].map((s) => month(s.lastDate)).sort()[0]!;
+  return [input.cpi, input.btc, input.gold, input.eurusd, input.tbill, input.ecb].map((s) => month(s.lastDate)).sort()[0]!;
 }
 
 export function compareMoneys(years: 1 | 3 | 5 | 10, input: MoneyInput): MoneyRow[] {

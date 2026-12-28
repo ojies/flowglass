@@ -50,3 +50,8 @@ test('a count is trusted over dollar value when coins are pledged off the balanc
   expect(parseHoldings(facts({ bitcoin: 4_709 }, { CryptoAssetFairValue: 100 }), { ...cfg, trustCount: true }, () => 100)[0])
     .toMatchObject({ btcHeld: 4_709, btcBasis: 'reported' });
 });
+
+test('a holding that falls to under a third is blocked unless reviewed', () => {
+  expect(checkHolding(1, 20_000_000, 4_710, false)).toBe('blocked');
+  expect(checkHolding(2_418, 20_000_000, 11_380, true)).toBe('ok');
+});

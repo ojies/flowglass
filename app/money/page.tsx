@@ -35,7 +35,7 @@ export default function Money() {
     { id: 'btc', label: 'Bitcoin', color: COLORS.btc, points: since(yearly(coins), '2013-01-01') },
     { id: 'm2', label: 'US dollars (M2)', color: COLORS.idle, dashed: true, points: since(yearly(m2.points), '2013-01-01') },
   ];
-  const inGold: LineData[] = [{ id: 'gold', label: 'One bitcoin in gold', color: COLORS.btc, points: [...prices].flatMap(([d, v]): Point[] => (ounces.has(d) ? [[d, v / ounces.get(d)!]] : [])) }];
+  const inGold: LineData[] = [{ id: 'gold', label: 'One bitcoin in gold', color: COLORS.btc, points: monthlyAverage(price).points.flatMap(([d, v]): Point[] => (ounces.has(d) ? [[d, v / ounces.get(d)!]] : [])) }];
   const asOf = monthYear(m2.lastDate);
   return (
     <>

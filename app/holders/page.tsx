@@ -5,9 +5,9 @@ import { RankedBars } from '@/components/charts/RankedBars';
 import { StackedArea } from '@/components/charts/StackedArea';
 import { COLORS, HOLDER_COLORS } from '@/components/charts/theme';
 import { answerHolders } from '@/lib/answers';
-import { readCompanyQuarters, readFundQuarters, readSeries } from '@/lib/data';
+import { readSeries } from '@/lib/data';
 import { format, longDate, signed } from '@/lib/format';
-import { readHolderShares } from '@/lib/holdings';
+import { readFiledCompanies, readFiledFunds, readHolderShares } from '@/lib/holdings';
 import { previousQuarter, quarterLabel } from '@/lib/quarters';
 import { linesTable, SEC, sources, weekly } from '@/lib/view';
 
@@ -16,7 +16,7 @@ type Row = { ticker: string; name?: string; quarter: string; btcHeld: number | n
 
 export default function Holders() {
   const shares = readHolderShares(), last = shares.at(-1)!, asOf = quarterLabel(last.quarter);
-  const funds = readFundQuarters(), companies = readCompanyQuarters(), exchange = readSeries('btc-exchange'), supply = readSeries('btc-supply');
+  const funds = readFiledFunds(), companies = readFiledCompanies(), exchange = readSeries('btc-exchange'), supply = readSeries('btc-supply');
   const ofAll = (r: (typeof shares)[number], v: number) => v / (r.etf + r.companies + r.other);
   const ranked = (rows: Row[], color: string) => {
     const before = new Map(rows.filter((r) => r.quarter === previousQuarter(last.quarter)).map((r) => [r.ticker, r.btcHeld]));

@@ -6,7 +6,7 @@ import { Lines, type LineData } from '@/components/charts/Lines';
 import { COLORS } from '@/components/charts/theme';
 import { answerFlows } from '@/lib/answers';
 import { quarterTotals } from '@/lib/calc/flows';
-import { readFundQuarters } from '@/lib/data';
+import { readFiledFunds } from '@/lib/holdings';
 import { format, signed } from '@/lib/format';
 import { quarterEnd, quarterLabel } from '@/lib/quarters';
 import { linesTable, SEC } from '@/lib/view';
@@ -14,10 +14,10 @@ import { linesTable, SEC } from '@/lib/view';
 export const metadata: Metadata = { title: 'ETF flows', description: 'Money into and out of US Bitcoin funds each quarter, from SEC filings.' };
 
 export default function EtfFlows() {
-  const funds = readFundQuarters(), totals = quarterTotals(funds), last = totals.at(-1)!;
+  const funds = readFiledFunds(), totals = quarterTotals(funds), last = totals.at(-1)!;
   const asOf = quarterLabel(last.quarter);
   const missing = last.fundsKnown - last.fundsIncluded;
-  const running: LineData[] = [{ id: 'net', label: 'Net money in since launch', color: COLORS.ink, points: totals.map((t) => [quarterEnd(t.quarter), t.cumulativeNet]) }];
+  const running: LineData[] = [{ id: 'net', label: 'Net money in since launch', color: COLORS.ink, points: totals.slice(0, totals.findLastIndex((t) => t.complete) + 1).map((t) => [quarterEnd(t.quarter), t.cumulativeNet]) }];
   const held: LineData[] = [{
     id: 'held', label: 'Bitcoin held', color: COLORS.btc,
     points: totals.map((t) => [quarterEnd(t.quarter), funds.reduce((a, f) => a + (f.quarter === t.quarter ? f.btcHeld ?? 0 : 0), 0)]),
@@ -26,7 +26,7 @@ export default function EtfFlows() {
   return (
     <>
       <Frame lead question="Is money going into Bitcoin funds, or coming out?" answer={answerFlows(totals)} source={[SEC]} asOf={asOf}
-        note={`Shares created count as money in, shares redeemed as money out. ${asOf} covers ${last.fundsIncluded} of ${last.fundsKnown} funds${missing ? '; the rest had no usable flow figure' : ''}. Funds file quarterly, so there is no daily figure here.`}
+        note={`Shares created count as money in, shares redeemed as money out. ${asOf} covers ${last.fundsIncluded} of ${last.fundsKnown} funds${missing ? '; the rest had no usable flow figure' : ''}. A new quarter appears once funds holding 90% of the coins have filed.`}
         table={{ head: ['Quarter', 'In', 'Out', 'Net', 'Funds counted'], rows: totals.map((t) => [quarterLabel(t.quarter), format('usd', t.inflow), format('usd', t.outflow), signed('usd', t.net), `${t.fundsIncluded} of ${t.fundsKnown}`]).reverse() }}>
         <FlowBars label="Money into and out of US Bitcoin funds by quarter" rows={totals} />
       </Frame>

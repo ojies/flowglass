@@ -6,7 +6,8 @@ import { COLORS } from '@/components/charts/theme';
 import { answerMoney } from '@/lib/answers';
 import { quarterTotals } from '@/lib/calc/flows';
 import { compareMoneys, monthlyAverage } from '@/lib/calc/money';
-import { readFundQuarters, readSeries } from '@/lib/data';
+import { readSeries } from '@/lib/data';
+import { readFiledFunds } from '@/lib/holdings';
 import { format, longDate, monthYear, signed } from '@/lib/format';
 import { MONEY_STYLE, moneyLines, readMoneys } from '@/lib/moneys';
 import { quarterContaining, quarterLabel } from '@/lib/quarters';
@@ -33,7 +34,7 @@ export default function Home() {
     { id: 'btc', ...MONEY_STYLE.btc, dashed: true, points: none },
   ];
 
-  const flows = quarterTotals(readFundQuarters());
+  const flows = quarterTotals(readFiledFunds());
   const yields = new Map(flows.map((f) => [f.quarter, average(real.points.filter(([d]) => quarterContaining(d) === f.quarter))]));
 
   return (
@@ -42,7 +43,7 @@ export default function Home() {
         source={sources(input.btc, input.gold, input.tbill, input.ecb, input.cpi)} asOf={asOf}
         note="Every money uses monthly average prices, which makes all of them look calmer than daily prices would. Euros earn the European Central Bank’s deposit rate, which is what banks get."
         table={{
-          head: ['Money and period', 'Yearly change in buying power', 'Risk', 'Worst fall'],
+          head: ['Money and period', 'Yearly change in buying power', 'Risk', 'Worst fall, monthly average'],
           rows: periods.flatMap((p) => p.points.map((x) => [`${x.label}, ${p.years} year${p.years > 1 ? 's' : ''}`, signed('share', x.realReturn), format('share', x.risk), format('share', x.worstFall)])),
         }}>
         <RiskMap periods={periods} initial={3} label="Yearly change in buying power against risk, for five kinds of money" />

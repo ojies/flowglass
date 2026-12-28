@@ -42,7 +42,7 @@ export default function Methods() {
         <dt>Transfers</dt>
         <dd>When Grayscale moved coins from its older trust into its Bitcoin Mini Trust in 2024, no money entered or left, so that is not counted as a flow.</dd>
         <dt>Total</dt>
-        <dd>A quarter is complete when the funds counted held at least 90% of all fund bitcoin a quarter earlier.</dd>
+        <dd>A new quarter appears once funds that held at least 90% of all fund bitcoin a quarter earlier have filed.</dd>
       </dl>
 
       <h2>Holders and absorption</h2>
@@ -54,7 +54,7 @@ export default function Methods() {
         <dt>Added by funds and companies</dt>
         <dd>The change in coins held by those reporting in both quarters. Coins that come with a merger, such as Strive taking over Semler Scientific, or with a holder joining the list, are shown apart. Coins that miners keep are also shown apart.</dd>
         <dt>Limits on bad data</dt>
-        <dd>A holder above 5% of all bitcoin, or one that triples in a quarter, is held back until a person has checked the filing.</dd>
+        <dd>A holder above 5% of all bitcoin, or one that triples or falls below a third in a quarter, is held back until a person has checked the filing.</dd>
       </dl>
 
       <h2>What is missing</h2>

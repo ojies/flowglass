@@ -4,16 +4,16 @@ import { Frame } from '@/components/charts/Frame';
 import { RankedBars } from '@/components/charts/RankedBars';
 import { COLORS, HOLDER_COLORS } from '@/components/charts/theme';
 import { answerAbsorption } from '@/lib/answers';
-import { readFundQuarters, readSeries } from '@/lib/data';
+import { readSeries } from '@/lib/data';
 import { format, signed } from '@/lib/format';
-import { readAbsorption } from '@/lib/holdings';
+import { readAbsorption, readFiledFunds } from '@/lib/holdings';
 import { previousQuarter, quarterLabel } from '@/lib/quarters';
 import { SEC, sources } from '@/lib/view';
 
 export const metadata: Metadata = { title: 'Who’s absorbing it', description: 'New bitcoin mined each quarter against the coins funds and companies add.' };
 
 export default function AbsorptionPage() {
-  const rows = readAbsorption(), last = rows.at(-1)!, asOf = quarterLabel(last.quarter), funds = readFundQuarters();
+  const rows = readAbsorption(), last = rows.at(-1)!, asOf = quarterLabel(last.quarter), funds = readFiledFunds();
   const held = (q: string) => new Map(funds.filter((f) => f.quarter === q && f.btcHeld !== null).map((f) => [f.ticker, f.btcHeld!]));
   const now = held(last.quarter), before = held(previousQuarter(last.quarter));
   const moves = [...now].filter(([t]) => before.has(t)).map(([t, v]) => ({ id: t, label: t, value: Math.round(v - before.get(t)!) })).sort((a, b) => b.value - a.value)
@@ -21,8 +21,8 @@ export default function AbsorptionPage() {
   return (
     <>
       <Frame lead question="Who is absorbing the new coins?" answer={answerAbsorption(last)} source={[SEC, ...sources(readSeries('btc-issued'))]} asOf={asOf} estimated
-        note="Coins that arrive through a merger or a company joining the list are not counted as buying. Coins that miners keep are in the table, not the bars."
-        table={{ head: ['Quarter', 'Mined', 'Funds', 'Companies', 'Kept by miners', 'Arrived by merger or listing'], rows: rows.map((r) => [quarterLabel(r.quarter), format('btc', r.minted), signed('btc', r.etfNet), signed('btc', r.companyNet), signed('btc', r.minerNet), format('btc', r.transferredIn)]).reverse() }}>
+        note="Coins that arrive through a merger or a company joining the list are not counted as buying. The change in coins that miners hold is in the table, not the bars."
+        table={{ head: ['Quarter', 'Mined', 'Funds', 'Companies', 'Change in miners’ holdings', 'Arrived by merger or listing'], rows: rows.map((r) => [quarterLabel(r.quarter), format('btc', r.minted), signed('btc', r.etfNet), signed('btc', r.companyNet), r.minerNet === null ? 'not reported' : signed('btc', r.minerNet), format('btc', r.transferredIn)]).reverse() }}>
         <Columns label="New bitcoin against the change in fund and company holdings" unit="btc" height={380}
           keys={[{ id: 'minted', label: 'Newly mined', color: COLORS.quiet }, { id: 'etf', label: 'Change in US funds', color: HOLDER_COLORS.etf }, { id: 'company', label: 'Change in US-filing companies', color: HOLDER_COLORS.companies }]}
           rows={rows.map((r) => ({ quarter: r.quarter, values: { minted: r.minted, etf: r.etfNet, company: r.companyNet } }))} />

@@ -4,6 +4,19 @@ import type { CompanyQuarter, FundQuarter } from '../types';
 export const COVERAGE = 0.9;
 type Holding = { ticker: string; quarter: string; btcHeld: number | null; arrivedBtc?: number };
 
+/** Rows up to the last quarter in which holders of 90% of the earlier coins have filed. */
+export function filedQuarters<T extends Holding>(rows: T[]): T[] {
+  let last = '';
+  for (const quarter of [...new Set(rows.map((r) => r.quarter))].sort()) {
+    const now = new Set(rows.filter((r) => r.quarter === quarter && r.btcHeld !== null).map((r) => r.ticker));
+    const before = rows.filter((r) => r.quarter === previousQuarter(quarter));
+    const held = (rs: T[]) => rs.reduce((a, r) => a + (r.btcHeld ?? 0), 0);
+    if (held(before.filter((r) => now.has(r.ticker))) < COVERAGE * held(before)) break;
+    last = quarter;
+  }
+  return rows.filter((r) => r.quarter <= last);
+}
+
 export type QuarterTotal = {
   quarter: string; inflow: number; outflow: number; net: number; cumulativeNet: number;
   fundsIncluded: number; fundsKnown: number; complete: boolean;
@@ -35,7 +48,9 @@ export type AbsorptionInput = {
   minted: (quarter: string) => number; openedEmpty: Record<string, string>;
 };
 export type Absorption = {
-  quarter: string; minted: number; etfNet: number; companyNet: number; minerNet: number; transferredIn: number; ratio: number;
+  quarter: string; minted: number; etfNet: number; companyNet: number;
+  /** Null until miners holding 90% of miners' coins have filed. */
+  minerNet: number | null; transferredIn: number; ratio: number;
 };
 
 /** Change in coins held by everyone seen in both quarters, or null when too few have filed. */
@@ -45,10 +60,12 @@ function change(rows: Holding[], quarter: string, openedEmpty: Record<string, st
   const total = [...before.values()].reduce((a, v) => a + v, 0);
   const filed = [...before].reduce((a, [t, v]) => a + (now.has(t) ? v : 0), 0);
   if (!before.size || filed < COVERAGE * total) return null;
+  const known = new Set(rows.filter((r) => r.quarter < previousQuarter(quarter) && r.btcHeld !== null).map((r) => r.ticker));
   let net = 0, arrived = 0;
   for (const [ticker, held] of now) {
     if (before.has(ticker) || openedEmpty[ticker] === quarter) net += held - (before.get(ticker) ?? 0);
-    else arrived += held;
+    // Back after a missed quarter: when its coins changed is unknown.
+    else if (!known.has(ticker)) arrived += held;
   }
   for (const r of rows) {
     if (r.quarter !== quarter || !r.arrivedBtc || !before.has(r.ticker)) continue;
@@ -66,7 +83,7 @@ export function absorption(quarter: string, input: AbsorptionInput): Absorption 
   const minted = input.minted(quarter);
   return {
     quarter, minted, etfNet: etf.net, companyNet: company.net,
-    minerNet: change(miners, quarter)?.net ?? 0,
+    minerNet: change(miners, quarter)?.net ?? null,
     transferredIn: etf.arrived + company.arrived,
     ratio: (etf.net + company.net) / minted,
   };

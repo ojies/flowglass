@@ -35,7 +35,7 @@ test('an incomplete quarter is never the headline', () => {
 });
 test('money answer gives direction, inflation and Bitcoin’s fall', () => {
   expect(all.money).toContain('Bitcoin gained 18.9% a year');
-  expect(all.money).toContain('45%');
+  expect(all.money).toContain('monthly average price fell as much as 45%');
   expect(all.money).toContain('3 years to Nov 2026');
   expect(all.moneyDown).toContain('Bitcoin lost 30% a year');
   expect(all.moneyDown).toContain('1 year to');

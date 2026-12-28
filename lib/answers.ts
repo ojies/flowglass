@@ -18,7 +18,7 @@ export function answerMoney(rows: MoneyRow[], years: number): string {
     return v === 0 ? 'held level' : `${v > 0 ? 'gained' : 'lost'} ${format('share', Math.abs(v))} a year`;
   };
   return `In the ${years} year${years > 1 ? 's' : ''} to ${monthYear(row('btc').to)}, after US inflation, idle dollars ${moved('usd-idle')}, `
-    + `dollars in Treasury bills ${moved('usd-tbill')} and Bitcoin ${moved('btc')}. Along the way Bitcoin fell as much as ${format('share', Math.abs(row('btc').worstFall))}.`;
+    + `dollars in Treasury bills ${moved('usd-tbill')} and Bitcoin ${moved('btc')}. Along the way Bitcoin’s monthly average price fell as much as ${format('share', Math.abs(row('btc').worstFall))}.`;
 }
 
 export function answerHolders(r: HolderShare): string {

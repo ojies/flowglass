@@ -7,6 +7,8 @@ export type FundConfig = {
   assetsTags: string[]; btcTags: string[]; fairValueTags: string[];
   /** Quarter the fund opened with nothing held before it; earlier filings are ignored. */
   openedEmpty?: string;
+  /** Quarters whose holding was checked by hand after being blocked. */
+  reviewed?: string[];
   /** Assets moved in (+) or out (−) without a purchase or redemption, such as a spin-off. */
   transfersUsd?: Record<string, number>;
 };

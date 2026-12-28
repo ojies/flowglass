@@ -4,7 +4,7 @@ const MAX_SHARE = 0.05, MAX_JUMP = 3;
 
 export function checkHolding(btc: number, supply: number, previous: number | null, allow: boolean): 'ok' | 'blocked' {
   if (allow) return 'ok';
-  return btc > MAX_SHARE * supply || (previous !== null && btc > MAX_JUMP * previous) ? 'blocked' : 'ok';
+  return btc > MAX_SHARE * supply || (previous !== null && (btc > MAX_JUMP * previous || btc < previous / MAX_JUMP)) ? 'blocked' : 'ok';
 }
 
 export type HolderShare = { quarter: string; etf: number; companies: number; other: number };
